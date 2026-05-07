@@ -1,0 +1,113 @@
+{
+  "meta": {
+    "projectName": "Wine Atlas",
+    "description": "A personal wine cellar map powered by tasting records.",
+    "version": "0.1.0",
+    "updatedAt": "2026-05-06"
+  },
+  "countries": [
+    {
+      "code": "CHL",
+      "name": "Chile",
+      "displayName": "Chile",
+      "wineCount": 1,
+      "averageRating": 2.0,
+      "topWineId": "wine-004",
+      "regions": [
+        "Maule Valley"
+      ]
+    },
+    {
+      "code": "ESP",
+      "name": "Spain",
+      "displayName": "Spain",
+      "wineCount": 1,
+      "averageRating": 3.7,
+      "topWineId": "wine-005",
+      "regions": [
+        "Castilla-La Mancha"
+      ]
+    },
+    {
+      "code": "ITA",
+      "name": "Italy",
+      "displayName": "Italy",
+      "wineCount": 1,
+      "averageRating": 3.3,
+      "topWineId": "wine-001",
+      "regions": [
+        "Castiglione delle Stiviere / Lombardia"
+      ]
+    }
+  ],
+  "wines": [
+    {
+      "id": "wine-004",
+      "name": "TAMBO Merlot 2024",
+      "winery": "TAMBO",
+      "country": "Chile",
+      "countryCode": "CHL",
+      "region": "Maule Valley",
+      "vintage": 2024,
+      "type": "red",
+      "grapes": [
+        "Merlot"
+      ],
+      "rating": 2.0,
+      "priceTwd": 279,
+      "tastedDate": "2026-05-06",
+      "tags": [
+        "拉完了"
+      ],
+      "recommend": true,
+      "repurchase": false,
+      "note": "雖然很便宜但真不好喝，口感偏酸且非常淡",
+      "image": null
+    },
+    {
+      "id": "wine-005",
+      "name": "Raices Cabernet Sauvignon Selected Harvest",
+      "winery": "Raices",
+      "country": "Spain",
+      "countryCode": "ESP",
+      "region": "Castilla-La Mancha",
+      "vintage": null,
+      "type": "red",
+      "grapes": [
+        "100% Cabernet Sauvignon"
+      ],
+      "rating": 3.7,
+      "priceTwd": 259,
+      "tastedDate": "2026-05-05",
+      "tags": [
+        "Daily Wine"
+      ],
+      "recommend": true,
+      "repurchase": false,
+      "note": "來自西班牙的日常系 Cabernet Sauvignon。\n以成熟紅果香為主，帶微微酸度與柔順口感，整體平衡不厚重，適合放鬆時慢慢喝的一支入門紅酒。",
+      "image": null
+    },
+    {
+      "id": "wine-001",
+      "name": "Terre di Sera Vino Rosso",
+      "winery": "Progetti Agricoli S.R.L.",
+      "country": "Italy",
+      "countryCode": "ITA",
+      "region": "Castiglione delle Stiviere / Lombardia",
+      "vintage": null,
+      "type": "red",
+      "grapes": [],
+      "rating": 3.3,
+      "priceTwd": 259,
+      "tastedDate": "2026-05-04",
+      "tags": [
+        "日常紅酒",
+        "入門"
+      ],
+      "recommend": true,
+      "repurchase": false,
+      "note": "口感偏酸，需要充分醒酒後才會有香味\n以便宜紅酒個來說算性價比很高的一支\n但風味算是非常普通",
+      "image": null
+    }
+  ]
+}
