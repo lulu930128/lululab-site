@@ -1,0 +1,73 @@
+.omi .ow {
+  margin:auto; width:min(940px,96vw); height:min(720px,92dvh); max-width:none; max-height:none;
+  padding:0; overflow:hidden; color:inherit; background:#fdfefc; border:1px solid #cfddd6;
+  border-radius:14px; box-shadow:0 24px 80px #143a3240; font-size:14px;
+}
+.ow[open], .ow-body nav, .ow-list { display:flex; flex-direction:column; min-height:0 }
+.ow::backdrop { background:rgba(26,54,50,.34); backdrop-filter:blur(4px) }
+.ow :is(button,select,textarea,input):focus-visible { outline:2px solid var(--jade); outline-offset:-2px }
+.ow :is(h3,p,button,small,b) { overflow-wrap:anywhere }
+.ow :is(h2,h3) { font:600 21px/1.4 var(--display); letter-spacing:.02em }
+.ow-bar,.ow-actions,.ow-page,.ow-rows article,.ow-check { display:flex; align-items:center; gap:6px }
+.ow-bar { padding:14px 20px; border-bottom:1px solid var(--line); background:linear-gradient(105deg,#e5f1eb,#fafbf7 84%) }
+.ow-bar div,.ow-page small,.ow-head h3 { flex:1; min-width:0 }
+.ow-bar strong { font-size:12px }
+.ow-bar button,.ow-page button,.ow-new,.ow-editor button { background:white; border-color:var(--line) }
+.ow-message { padding:8px 20px; background:#f5f8f3; border-bottom:1px solid var(--line) }
+.ow-body { display:grid; min-height:0; flex:1; grid-template-columns:225px minmax(0,1fr) }
+.ow-body nav { background:#f4f8f5; padding:14px 9px; border-right:1px solid var(--line); gap:10px }
+.ow-body nav select { display:none }
+.ow-tree,.ow-rows,.ow-editor,.ow-results { overflow:auto; overscroll-behavior:contain }
+.ow-tree button { display:block; width:100%; text-align:left; margin-bottom:4px; padding:9px }
+.ow-tree span { color:#70978a }
+.ow-tree small { display:inline; margin-left:6px }
+.ow-new { color:var(--jade); font-weight:600 }
+.ow-actions { flex-wrap:wrap; gap:4px }
+.ow-head { padding:14px 18px; border-bottom:1px solid var(--line); max-height:44%; overflow:auto }
+.ow-head p { color:var(--muted); margin:4px 0 }
+.ow-head h3 { font-size:18px; min-width:135px }
+.ow-head .ow-actions+.ow-actions,.ow-head p+.ow-actions { margin-top:10px; gap:12px }
+.ow-check input { width:16px; height:16px; min-height:0; accent-color:var(--jade) }
+.ow-head select { width:auto }
+.ow button.ow-primary { background:#185642; color:white; border-color:#185642; margin-left:auto }
+.ow button.ow-primary:hover { background:#216e55 }
+.ow-rows { flex:1 }
+.ow-rows article { padding:11px 18px; border-bottom:1px solid #e3ebe7; justify-content:space-between }
+.ow-rows article:hover { background:#f7faf8 }
+.ow-rows article>div:first-child { flex:1; min-width:0 }
+.ow-rows article p { white-space:pre-wrap }
+.ow-rows .ow-actions { flex:none }
+.ow-rows button,.ow-head button { padding:6px 8px; font-size:13px; color:var(--jade) }
+.ow-page { padding:10px 18px; border-top:1px solid var(--line) }
+.ow-blank { padding:32px 18px; text-align:center; color:var(--muted) }
+.ow-editor { width:min(100%,520px); margin:0 auto; padding:24px; display:grid; gap:15px }
+.ow-editor label { min-width:0 }
+.ow-editor :is(input:not([type=checkbox]),select,textarea) {
+  width:100%; display:block; padding:9px; margin-top:5px; border:1px solid #c7d8cf; border-radius:6px; background:white;
+}
+.ow-results { max-height:148px }
+.ow-results button { display:block; width:100%; text-align:left }
+.ow-editor .ow-actions { border-top:1px solid var(--line); padding-top:12px }
+.ow-editor .ow-actions button { padding:8px 22px }
+@media(max-width:760px) {
+  .omi .ow { width:100vw; height:100dvh; border-radius:0; padding-bottom:env(safe-area-inset-bottom) }
+  .ow-body { display:flex; flex-direction:column }
+  .ow-body nav { flex-direction:row-reverse; padding:10px; border:0; gap:6px; flex:none }
+  .ow-body nav select { display:block; min-width:0 }
+  .ow-tree { display:none }
+  .ow-new { flex:none }
+  .ow-list { flex:1 }
+  .ow-bar,.ow-head,.ow-page,.ow-message { padding:10px }
+  .ow-head .ow-actions+.ow-actions,.ow-head p+.ow-actions { gap:6px }
+  .ow-head h3 { flex-basis:100% }
+  .ow-rows article { flex-direction:column; align-items:stretch; gap:3px; padding:10px 14px }
+  .ow-rows .ow-actions { justify-content:flex-end }
+  .ow-rows button,.ow-head button,.ow-page button { min-height:40px; padding-inline:10px }
+  .ow-editor { padding:16px }
+  .ow-editor :is(input,select,textarea) { font-size:16px }
+}
+@media(max-height:480px) {
+  .omi .ow { overflow:auto }
+  .ow-body,.ow-list,.ow-rows,.ow-editor { min-height:max-content; overflow:visible }
+  .ow-head { max-height:none }
+}

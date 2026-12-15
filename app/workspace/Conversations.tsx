@@ -6,6 +6,13 @@ import { ThreadImport } from "./snapshotImport";
 import { LocalView, useTabState } from "./local";
 import { aiModels, blank, handoff, presets, samples, type Mode, type Thread } from "./threadExamples";
 
+import { Scope, JobStatus, Progress } from "./codex/Progress";
+import { active } from "./codex/status";
+
+function reviewSample(thread: Thread) {
+  return thread.origin === "示例" && thread.id === "demo-search";
+}
+
 type Panel = "對話" | "執行細節" | "結果與差異" | "上下文";
 type Book = { threads: Thread[]; current: string };
 
@@ -69,7 +76,7 @@ function Timeline({ thread, update, mode }: {
     <article className="thread surface-porcelain">
       <div className="thread-heading tools">
         <div>
-          <small>{thread.origin} · {thread.owner} · {thread.status || "未送出"}</small>
+          <small>{thread.origin} · {thread.owner} · {reviewSample(thread) ? "虛構待審批" : thread.status || "未送出"}</small>
           <h2>{thread.title || "未命名"}</h2>
         </div>
         <button className="tool" onClick={resume}>續接草稿</button>
@@ -119,7 +126,15 @@ function Timeline({ thread, update, mode }: {
       )}
       {panel === "執行細節" && (
         <div className="inspector">
-          <h3>{thread.origin} · {thread.status || "尚未派工"}</h3>
+          {reviewSample(thread) ? <>
+            <h3>虛構示例 · 等待審批</h3>
+            <p>示例待審批 1 筆，實際審批在 Codex Bridge 處理。</p>
+            <Progress demo events={[
+              { seq: 1, type: "job.queued", at: null },
+              { seq: 2, type: "codex.turn.started", at: null },
+              { seq: 3, type: "codex.approval.requested", at: null },
+            ]} />
+          </> : <h3>{thread.origin} · {thread.status || "尚未派工"}</h3>}
           <p>{thread.owner}　{thread.model}　{thread.executionMode}</p>
           {Object.entries(thread.scope ?? {}).map(([key, value]) => <p key={key}>{key}　{value || "未提供"}</p>)}
           {thread.events?.length ? thread.events.map((event, i) => (
@@ -127,7 +142,7 @@ function Timeline({ thread, update, mode }: {
               <summary>{event.title}　·　{event.status}</summary>
               <pre>{event.detail || "沒有附加內容"}</pre>
             </details>
-          )) : <p>{emptyEvents}</p>}
+          )) : !reviewSample(thread) && <p>{emptyEvents}</p>}
         </div>
       )}
       {panel === "結果與差異" && (
@@ -165,12 +180,15 @@ function Notebook({ mode }: { mode: Mode }) {
   const [query, setQuery] = useState("");
   const [showList, setShowList] = useState(false);
   const thread = snapshot ?? book.threads.find(t => t.id === book.current)!;
-  const visible = book.threads.filter(t => (codex || t.owner === thread.owner)
+  const [onlyActive, setOnlyActive] = useState(false);
+  const running = (t: Thread) => reviewSample(t) || active(t.status);
+  const visible = book.threads.filter(t => (!onlyActive || running(t)) && (codex || t.owner === thread.owner)
     && [t.title, t.owner, ...t.messages.map(m => m.content)].join(" ").toLowerCase().includes(query.trim().toLowerCase()));
 
   function open(next: Book) {
     save(next);
     setQuery("");
+    if (onlyActive && !next.threads.some(t => t.id === next.current && running(t))) setOnlyActive(false);
     setShowList(false);
   }
 
@@ -222,11 +240,14 @@ function Notebook({ mode }: { mode: Mode }) {
               {["Kuro", "Yuki"].map(owner => <button className="tool" aria-pressed={owner === thread.owner} key={owner} onClick={() => chooseRole(owner)}>{owner}</button>)}
             </div>}
             <input type="search" aria-label="搜尋紀錄" placeholder={codex ? "搜尋任務與訊息" : "搜尋此角色的對話"} value={query} onChange={e => setQuery(e.target.value)} />
+            {codex && <Scope total={book.threads.length} running={book.threads.filter(running).length}
+              only={onlyActive} change={setOnlyActive} />}
             <div className="thread-rows">
               {visible.map(t => (
                 <button key={t.id} aria-pressed={t.id === thread.id} onClick={() => open({ ...book, current: t.id })}>
                   <strong>{t.title || "未命名"}</strong>
                   <small>{t.origin} · {t.owner} · {t.messages.length} 則</small>
+                  {reviewSample(t) && <JobStatus status="awaiting_approval" count={1} />}
                 </button>
               ))}
               {!visible.length && <p>找不到符合的紀錄。</p>}

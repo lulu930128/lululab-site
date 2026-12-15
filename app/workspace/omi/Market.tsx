@@ -2,8 +2,10 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import Chart, { fmt, stamp } from "./Chart";
+import WatchManager from "./WatchManager";
+import { useWatch } from "./useWatch";
 import { Job } from "./actions";
+import Chart, { fmt, stamp } from "./Chart";
 import { PriceMap, Radar } from "./Research";
 import { useRead, type Data, type Entry, type Span, type Quote, type Result, type Value } from "./client";
 
@@ -62,7 +64,7 @@ function Watch({preview, symbol, select, quote, list, group, groupBy}: {list:Res
       <select aria-label="自選群組" value={group ?? list.data?.selection.group_id ?? ""} onChange={e => {
         groupBy(Number(e.target.value)); type(""); search("");
       }}>
-        {!list.data?.groups.length && <option value="">自選群組</option>}
+        {!list.data?.selection.group_id && <option value="" disabled>自選群組</option>}
         {list.data?.groups.map(g => <option key={g.group_id} value={g.group_id}>{g.parent_id ? "　" : ""}{g.group_name}</option>)}
       </select>
       <small>{term ? "搜尋結果" : "自選快照"} · {read.data?.items.length ?? "—"} 筆 {!term && list.data?.status} <State read={read}/></small>
@@ -125,7 +127,10 @@ function Analysis({preview,symbol,interval}: {preview:boolean;symbol:string;inte
 const periods = { minute: "分時", "1d": "日 K", "1w": "週 K", "1mo": "月 K" };
 export default function Market({ preview }: { preview: boolean }) {
   const [group, groupBy] = useState<number>();
-  const list = useRead(preview, "watchlist", {group});
+  const {api, demo} = useWatch(preview);
+  const [manage, open] = useState(false);
+  const [revision, refreshList] = useState(0);
+  const list = useRead(preview, "watchlist", {group}, revision, demo?.snapshot);
   const [view, setView] = useState("chart");
   const [current, choose] = useState<Entry>({stock_id:"2330", stock_name:"台積電"});
   const symbol = current.stock_id;
@@ -142,15 +147,21 @@ export default function Market({ preview }: { preview: boolean }) {
   const graph = minute ? intraday : series;
   const q = quote.data, chart = graph.data, last = chart?.bars.at(-1);
   useEffect(() => {
-    function close(e: KeyboardEvent) { if (e.key === "Escape") maximize(false); }
+    function close(e: KeyboardEvent) { if (e.key === "Escape" && !manage) maximize(false); }
     window.addEventListener("keydown", close);
     return () => window.removeEventListener("keydown", close);
-  }, []);
+  }, [manage]);
   return <div className="omi" data-preview={preview} data-full={full}>
+    {manage && <WatchManager api={api} preview={preview} initial={group ?? list.data?.selection.group_id ?? undefined}
+      close={() => open(false)} sync={selected => {
+        groupBy(selected);
+        refreshList(n => n+1);
+      }}/>}
     <Tape preview={preview}/>
     <div className="om-grid" data-hidden={collapsed}>
       <div className="om-tools">
         <button aria-expanded={!collapsed} onClick={() => collapse(!collapsed)}>{collapsed ? "展開自選" : "收合自選"}</button>
+        <button aria-haspopup="dialog" onClick={() => open(true)}>管理自選</button>
         <strong>{preview ? "公開示例 · 虛構行情" : "OMI · 研究"}</strong>
         <Link href="/projects/omi">公開展示 ↗</Link>
         <button onClick={() => document.dispatchEvent(new Event("omi-refresh"))}>↻ 重新讀取</button>

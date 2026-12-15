@@ -9,6 +9,7 @@ export type Lesson = {
   notes: string;
   examples: string[];
   source?: string;
+  target?: string;
 };
 
 function example(title: string, kind: string, level: string, reading: string, meaning: string,

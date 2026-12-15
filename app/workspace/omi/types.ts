@@ -70,8 +70,8 @@ export type Data = {
   breadth: { phase: string; trade_date: string; warnings?: string[]; items: { market: string; status: string;
     advance: Value; decline: Value; unchanged: Value; unknown: Value; coverage: Value; universe: Value;
     source: string; as_of: string; warnings?: string[]; provisional?: boolean }[] };
-  watchlist: { groups: { group_id: number; group_name: string; parent_id?: number }[];
-    selection: { group_id: number; truncated: boolean }; items: Entry[]; warnings?: string[]; status?: string };
+  watchlist: { groups: { group_id: number; group_name: string; parent_id?: number | null }[];
+    selection: { group_id: number | null; truncated: boolean }; items: Entry[]; warnings?: string[]; status?: string };
   search: { items: Entry[] }; quote: Quote; intraday: Series; chart: Series;
   report: { title: string; status: string; summary: string; generated_at: string; time?: string; basis?: string;
     decision_usable?: boolean; warnings?: string[]; algorithm_version?: string; phase?: string;

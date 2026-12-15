@@ -4,6 +4,8 @@ import { useState } from "react";
 import { catalog, lessons, type Language, type Lesson } from "./lessonExamples";
 import { LessonImport } from "./snapshotImport";
 import { LocalView, useTabState } from "./local";
+import { StudyBoard } from "./StudyBoard";
+import { preview } from "./studyPreview";
 
 type Answer = { id: string; skill: string; correct: boolean; choice: string };
 type Progress = { favorites: string[]; answers: Answer[] };
@@ -205,14 +207,6 @@ function Library({ language, isCatalog }: { language: Language; isCatalog: boole
 }
 
 export default function Study({ language }: { language: Language }) {
-  const [reference, setReference] = useState(false);
-  return (
-    <div className="study">
-      <div className="desk-tabs">
-        {language === "japanese" ? <strong>學習庫</strong> : <button aria-pressed={!reference} onClick={() => setReference(false)}>學習庫</button>}
-        {language === "english" && <button aria-pressed={reference} onClick={() => setReference(true)}>Reference Catalog</button>}
-      </div>
-      <LocalView><Library language={language} isCatalog={reference} key={String(reference)} /></LocalView>
-    </div>
-  );
+  return <StudyBoard language={language} client={preview} library={reference =>
+    <LocalView><Library language={language} isCatalog={reference} key={String(reference)} /></LocalView>} />;
 }

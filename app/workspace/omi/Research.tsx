@@ -43,13 +43,16 @@ function Outcomes({group,mode,preview}:{group:number;mode:string;preview:boolean
 export function Radar({preview,list,symbol,groupBy,select}:{preview:boolean;list:Result<Data["watchlist"]>;symbol:string;
   groupBy:(n:number)=>void;select:(item:Entry)=>void}) {
   const [mode,change] = useState("action");
-  const [live,scan] = useState(false);
+  // A new watchlist selection/revision always starts with the saved snapshot.
+  const [trial,requestTrial] = useState<string>();
+  const live = trial === list.key;
+  function scan(enabled:boolean) { requestTrial(enabled ? list.key : undefined); }
   const [revision,refresh] = useState(0);
   const [query,search] = useState("");
   const [bucket,filter] = useState("");
   const [review,toggle] = useState(false);
   const group = list.data?.selection.group_id;
-  const read = useRead(preview,"radar",group?{group,mode,live}:null,revision);
+  const read = useRead(preview,"radar",group?{group,mode,live}:null,revision,preview ? list.data : undefined);
   const d = read.data;
   const buckets = new Map(d?.items.map(v=>[v.bucket,v.bucket_label]));
   const rows = d?.items.filter(v=>(!bucket || bucket===v.bucket) && (v.stock_id+v.stock_name).includes(query.trim()));
@@ -57,6 +60,7 @@ export function Radar({preview,list,symbol,groupBy,select}:{preview:boolean;list
   return <div className="om-research">
     <div className="om-controls">
       <select aria-label="掃描群組" value={group ?? ""} onChange={e=>{reset();groupBy(Number(e.target.value));}}>
+        {!group && <option value="" disabled>選擇群組</option>}
         {list.data?.groups.map(g=><option key={g.group_id} value={g.group_id}>{g.group_name}</option>)}
       </select>
       <select aria-label="掃描模式" value={mode} onChange={e=>{reset();change(e.target.value);}}>

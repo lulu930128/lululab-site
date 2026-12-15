@@ -9,7 +9,7 @@ const rows = [
   ["2881", "富邦金", 89, 1.14], ["2891", "中信金", 36, -.55], ["2603", "長榮", 212, 1.92],
   ["2618", "長榮航", 39, -1.27], ["1216", "統一", 83, .61], ["1301", "台塑", 44, 0],
 ] as const;
-const entries = rows.map(([stock_id, stock_name, price, change_pct]) =>
+export const entries = rows.map(([stock_id, stock_name, price, change_pct]) =>
   ({ stock_id, stock_name, price, change_pct, market: "TWSE", source, as_of: time }));
 const round = (x: number) => Math.round(x * 100) / 100;
 function series(price: number, span: Span | undefined, count: number, seed: number): Bar[] {
@@ -35,7 +35,7 @@ function series(price: number, span: Span | undefined, count: number, seed: numb
   return bars;
 }
 
-export function example<K extends keyof Data>(op: K, args: { symbol?: string; keyword?: string; group?: number; interval?: Span; limit?: number; frame?: Frame; mode?: string; live?: boolean; candidate?:number }): Data[K] {
+export function example<K extends keyof Data>(op: K, args: { symbol?: string; keyword?: string; group?: number; interval?: Span; limit?: number; frame?: Frame; mode?: string; live?: boolean; candidate?:number }, sample?: Data["watchlist"]): Data[K] {
   const i = entries.findIndex(r => r.stock_id === args.symbol);
   const item = entries[i] ?? entries[0];
   const p = item.price, prev = round(p / (1 + item.change_pct / 100));
@@ -43,7 +43,7 @@ export function example<K extends keyof Data>(op: K, args: { symbol?: string; ke
     level: n + 1, price: round(p + side * (n + 1) * (p >= 1000 ? 5 : .1)), size_lots: 23 + ((n + 7) * (117 + side * 71) + i * 5) % 300,
   }));
   const group = args.group ?? 1;
-  const universe = [entries, entries.slice(0,5), entries.slice(6,8), entries.slice(8)][group-1] ?? [];
+  const universe = sample?.items ?? [entries, entries.slice(0,5), entries.slice(6,8), entries.slice(8)][group-1] ?? [];
   const day = time.slice(0,10);
   const frame = args.frame === "today" ? "daily" : args.frame ?? "daily";
   const spread = frame === "monthly" ? .09 : frame === "weekly" ? .06 : .035;
@@ -59,7 +59,7 @@ export function example<K extends keyof Data>(op: K, args: { symbol?: string; ke
     radar:{trade_date:day,calculated_at:time,snapshot_date:day,is_current:false,engine:"示例",
       requested_stock_count:universe.length,stale_stock_count:0,no_data_count:0,error_count:0,
       items:universe.filter((v,j)=>["action","all",undefined].includes(args.mode) || (j+String(args.mode).length)%3!==1)
-        .map((v,j)=>({...v,rank:j+1,priority_score:86-j*4,close:v.price,bucket:String(j%3),
+        .map((v,j)=>({...v,rank:j+1,priority_score:86-j*4,close:v.price ?? null,bucket:String(j%3),
           bucket_label:["量價變化","趨勢觀察","波動風險"][j%3],trade_date:day,
           reason:["成交量高於近期均量","價格接近區間上緣","日內振幅擴大"][j%3],technical_notes:["示例資料，未執行真實掃描"],
           matched_signal_labels:[j%2?"均線":"成交量"]}))},
@@ -78,7 +78,7 @@ export function example<K extends keyof Data>(op: K, args: { symbol?: string; ke
     breadth: { phase: source, trade_date: time.slice(0, 10), items: ["TWSE", "TPEX"].map((market, j) => ({
       market, status: source, advance: j ? 301 : 592, decline: j ? 382 : 314, unchanged: 62, unknown: 5,
       coverage: j ? 745 : 968, universe: j ? 750 : 973, source, as_of: time })) },
-    watchlist: { groups: ["全部示例", "電子", "金融", "傳產與運輸"].map((group_name, j) => ({ group_name, group_id: j + 1 })),
+    watchlist: sample ?? { groups: ["全部示例", "電子", "金融", "傳產與運輸"].map((group_name, j) => ({ group_name, group_id: j + 1 })),
       selection: { group_id: group, truncated: false }, items: [entries, entries.slice(0, 5), entries.slice(6, 8), entries.slice(8)][group - 1] },
     search: { items: entries.filter(e => (e.stock_id + e.stock_name).includes(args.keyword ?? "")) },
     quote: { ...item, headline_price: p, headline_change: round(p - prev), headline_change_pct: item.change_pct,
