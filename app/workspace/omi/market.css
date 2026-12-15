@@ -1,0 +1,131 @@
+.desk[data-market=true] .desk-bar { min-height:52px; padding:6px 14px; gap:10px }
+.desk[data-market=true] h1 { font-size:21px }
+.desk[data-compact=true] { --rail:60px }
+[data-compact=true] .workspace-sidebar .rail-brand { padding:0; min-height:62px; justify-content:center }
+[data-compact=true] .workspace-sidebar .platform-brand { font-size:0; gap:0 }
+[data-compact=true] .workspace-sidebar nav { padding:7px }
+[data-compact=true] .workspace-sidebar nav a { justify-content:center; padding:12px 0; gap:0; font-size:0 }
+[data-compact=true] .workspace-sidebar nav p { margin:10px 0; font-size:0; border-top:1px solid var(--line) }
+[data-compact=true] .workspace-sidebar .rail-end a { padding:12px 4px; text-align:center; font-size:12px }
+[data-compact=true] .rail-landscape { height:70px }
+.omi {
+  flex:1; display:flex; flex-direction:column; padding:10px 12px 12px; gap:8px;
+  font:13px/1.55 var(--font-geist-sans); font-variant-numeric:tabular-nums;
+  container-type:inline-size; --red:#b53934; --green:#087356;
+}
+.omi .surface-porcelain { border-radius:9px; border:1px solid #cfdcd6; min-width:0; box-shadow:var(--edge) }
+.omi small, .om-source, .omi footer { color:var(--muted); font-size:12px }
+.omi small { display:block }
+.omi strong, .omi summary { color:#825021; font-weight:550 }
+.omi[data-preview=false] strong { color:var(--jade) }
+.omi summary { cursor:pointer }
+.omi .rise, .omi [role=alert], .omi .om-warn { color:var(--red) }
+.omi .fall { color:var(--green) }
+.omi button, .omi input, .omi select { padding:5px 10px; min-height:32px; border:1px solid transparent; border-radius:6px; transition:background .2s }
+.omi button:hover { background:#e9f2ee }
+.omi button:disabled { opacity:.6 }
+.omi button[aria-pressed=true] { background:#dfeee7; color:#14543e; border-color:#bfdbce; font-weight:600 }
+.omi input, .omi select { border-color:var(--line); width:100%; background:white }
+.omi a:hover { text-decoration:underline }
+.om-tape { display:grid; grid-template-columns:.65fr repeat(4,minmax(0,1fr)); padding:10px 0; background:linear-gradient(110deg,#f3f8f6,white 51%,#fafaf6) }
+.om-tape>div { padding:0 clamp(10px,1.1vw,22px); border-left:1px solid var(--line) }
+.om-tape .om-day { border:none }
+.om-tape b { font-size:15px; font-weight:600 }
+.om-day b { font-family:var(--display); font-size:18px }
+.om-tape small, .om-items small { font-size:11.5px }
+.om-notes { font-size:12px; max-width:100%; text-align:left }
+.om-notes p { padding:3px 0 }
+.om-day .om-notes[open] { position:absolute; z-index:4; background:white; padding:9px; width:min(380px,85%); box-shadow:0 5px 20px #1232; border:1px solid var(--line) }
+.om-grid {
+  flex:1; display:grid; gap:8px; grid-template-columns:clamp(216px,17cqw,275px) minmax(0,1fr) clamp(248px,20cqw,335px);
+  grid-template-rows:auto minmax(545px,1fr); grid-template-areas:"tools tools tools" "watch center detail";
+}
+.om-grid[data-hidden=true] { grid-template-columns:minmax(0,1fr) clamp(248px,20cqw,335px); grid-template-areas:"tools tools" "center detail" }
+.om-grid[data-hidden=true] .om-watch { display:none }
+.om-tools, .om-center header, .om-controls, .om-legend { display:flex; align-items:center; flex-wrap:wrap; gap:6px }
+.om-tools { grid-area:tools; gap:12px }
+.om-tools a { margin-left:auto; color:var(--jade) }
+.om-tools button, .om-center header button { background:linear-gradient(#fff,#f3f6f4); border-color:#cad9d2; box-shadow:inset 0 1px white }
+.om-watch { grid-area:watch; display:flex; flex-direction:column; min-height:0; padding:10px 6px }
+.om-fields { display:grid; gap:7px; padding:0 4px 6px; grid-template-columns:100% }
+.om-items { overflow:auto; height:0; flex:1; overscroll-behavior:contain }
+.om-items button { width:100%; display:flex; flex-wrap:wrap; gap:2px; padding:9px 6px; align-items:center; justify-content:space-between; text-align:left; border-bottom-color:#e3ebe7 }
+.om-items button>span:first-child { font-weight:600 }
+.om-items button>span small { display:inline }
+.om-items button>small { min-width:0; flex-basis:100%; font-weight:400 }
+.om-items em { display:block; text-overflow:ellipsis; overflow:hidden; white-space:nowrap; color:#85501a; font-style:normal }
+.om-center { grid-area:center; padding:12px 14px 8px; display:flex; flex-direction:column; gap:6px }
+.om-center header { gap:10px; font-size:16px }
+.om-center h2 small { display:inline-block; font:14px var(--font-geist-sans) }
+.om-center header b { font:600 25px/1.4 var(--font-geist-sans); letter-spacing:-.02em }
+.om-center header button { margin-left:auto; font-size:13px }
+.om-period { border-block:1px solid #dee7e2; padding:5px 0 }
+.om-controls { gap:3px }
+.om-period button { font-weight:550 }
+.om-period button:last-of-type { margin-left:auto }
+.om-legend { min-height:40px; gap:2px 12px; font-size:12px; color:#40544e }
+.om-canvas { position:relative; flex:1; min-width:0; min-height:290px; isolation:isolate; overflow:hidden }
+.om-canvas>div { position:absolute!important; inset:0 }
+.omi footer { padding-top:5px; border-top:1px solid var(--line) }
+.omi footer a { font-size:11px }
+.om-detail { grid-area:detail; height:0; min-height:100%; overflow:auto; padding:12px }
+.om-detail h3 { margin-top:16px; font-size:15px }
+.om-detail>.om-controls { background:#f0f4f2; border-radius:7px; margin-bottom:12px; padding:3px }
+.om-detail>.om-controls button { flex:1 }
+.om-stats { display:grid; grid-template-columns:1fr 1fr; gap:10px; padding:5px 0 14px; border-bottom:1px solid var(--line) }
+.om-stats b { font-size:16px; font-weight:550 }
+.om-detail table { table-layout:fixed; width:100%; margin:8px 0; text-align:right }
+.om-detail :is(td,th) { position:relative; padding:6px 3px; font-size:13px }
+.om-detail th { background:#f5f7f5; font-size:12px; font-weight:500 }
+.om-detail td i { position:absolute; right:0; inset-block:4px; background:#da51411a }
+.om-detail td:last-child i { left:0; background:#1186621a }
+.om-report p { margin:6px 0 }
+.om-report section,.om-job { margin:12px 0; padding-top:12px; border-top:1px solid var(--line) }
+.om-job form { display:flex; margin-top:8px }
+.om-job button { flex:none }
+.omi[data-full=true] { position:fixed; inset:0; z-index:40; background:var(--canvas); overflow:auto; padding:6px }
+.omi[data-full=true] :is(.om-tape,.om-watch,.om-tools,.om-detail) { display:none }
+.omi[data-full=true] .om-grid { display:flex; flex-direction:column }
+.omi[data-full=true] .om-center { flex:1 }
+@container (max-width:1050px) {
+  .om-tape { grid-template-columns:1fr 1fr; gap:6px }
+  .om-tape .om-day { grid-column:1/-1; display:flex; align-items:center; gap:10px; flex-wrap:wrap }
+  .om-grid,.om-grid[data-hidden=true] { grid-template-columns:220px minmax(0,1fr); grid-template-rows:auto minmax(550px,64dvh) auto; grid-template-areas:"tools tools" "watch center" "detail detail" }
+  .om-grid[data-hidden=true] { grid-template-columns:1fr; grid-template-areas:"tools" "center" "detail" }
+  .om-detail { min-height:0; height:auto }
+  .om-stats { grid-template-columns:repeat(3,1fr) }
+}
+@media(max-width:800px) { .desk .rail-toggle { display:none } .omi { padding:7px } }
+@container(max-width:740px) {
+  .om-grid,.om-grid[data-hidden=true] { display:flex; flex-direction:column }
+  .om-tools { gap:4px; font-size:12px }
+  .om-tools strong { order:-1; width:100% }
+  .om-tape>div { padding:0 7px; font-size:12px }
+  .om-tape b { font-size:13px }
+  .om-tape small { font-size:11px }
+  .om-watch { max-height:295px }
+  .om-fields { grid-template-columns:minmax(0,1fr) minmax(0,1fr) }
+  .om-fields small { grid-column:1/-1 }
+  .om-items { flex:none; display:flex; height:auto; overflow-x:auto }
+  .om-items button { flex:none; width:162px }
+  .om-center { padding:9px; min-height:570px }
+  .om-center header { gap:5px; font-size:13px }
+  .om-center header b,.om-center h2 { font-size:18px }
+  .omi button { padding:5px 7px; min-height:36px }
+  .om-center header button { font-size:12px }
+  .om-legend { gap:3px 6px }
+  .om-controls { gap:1px }
+  .om-day .om-notes[open] { left:6px }
+}
+@media(min-width:801px) {
+  .desk[data-market=true] .omi, .om-grid { min-height:0 }
+  .om-center { min-height:0; overflow:auto }
+  .om-grid { grid-template-rows:auto minmax(525px,1fr) }
+  .om-canvas { min-height:240px }
+  .om-tape small { overflow-wrap:anywhere }
+}
+@container(max-width:1050px) {
+  .om-grid,.om-grid[data-hidden=true] { grid-template-rows:auto minmax(550px,64dvh) auto; flex:none }
+}
+.omi[data-full=true] .om-grid { flex:1 }
+.om-items button>small { white-space:normal }

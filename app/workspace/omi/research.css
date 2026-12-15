@@ -1,0 +1,38 @@
+.om-tabs { border-block:1px solid var(--line); padding:5px 0 }
+.om-tabs button { flex:1 }
+.om-center { min-height:0; container-type:inline-size }
+.om-research {
+  overflow:auto; flex:1 1 0; min-height:300px; scrollbar-gutter:stable; padding:3px 5px 24px 0;
+  display:flex; flex-direction:column; gap:9px; overflow-wrap:anywhere;
+}
+.om-research>* { flex:none }
+.om-research .om-controls :is(select,input) { width:auto; max-width:100%; min-width:0; flex:1 1 90px }
+.om-research .om-controls input { max-width:165px }
+.om-research label select { width:auto }
+.om-band { background:linear-gradient(112deg,#eef4f1,#f8f9f6); border:1px solid #dce5df; box-shadow:inset 0 1px white; border-radius:6px; padding:9px 12px }
+.om-band small,.om-match small { line-height:1.7 }
+.om-match { border-bottom:1px solid var(--line); padding-bottom:7px }
+.om-match[data-selected=true] { box-shadow:inset 3px 0 var(--jade) }
+.om-match button { display:grid; grid-template-columns:1.2fr 1fr .7fr; gap:6px; align-items:center; width:100%; text-align:left }
+.om-match button>span:last-child { text-align:right; font-weight:600 }
+.om-match details { padding-inline:10px }
+.om-match summary { font-size:12px }
+.om-scale { display:flex; justify-content:space-between; color:var(--muted); font-size:12px }
+.om-lanes { display:grid; gap:2px }
+.om-lanes button { --tone:#567f99; display:grid; grid-template-columns:32px 1fr minmax(115px,26%); align-items:center; gap:6px; text-align:right; font-size:13px; background:#f7f9f8 }
+.om-lanes [data-side=upside] { --tone:#b8714a }
+.om-lanes [data-side=downside] { --tone:#358167 }
+.om-lanes b { text-align:left; color:var(--tone) }
+.om-track { display:block; position:relative; height:20px; border-inline:1px solid #becfc8; background:repeating-linear-gradient(to right,#92a9a325 0 1px,transparent 1px 10%); text-align:center }
+.om-track i,.om-track span,.om-track em { position:absolute }
+.om-track i { top:0; bottom:0; border-left:1px dashed #5e6c69 }
+.om-track span { top:3px; bottom:3px; background:var(--tone); opacity:.55; border-radius:2px }
+.om-track em { width:6px; height:6px; top:7px; background:var(--tone); transform:translateX(-50%) rotate(45deg); outline:1px solid white }
+@container (max-width:430px) {
+  .om-lanes button { grid-template-columns:24px 1fr 106px; font-size:12px }
+  .om-research { padding-right:0; scrollbar-gutter:auto }
+  .om-match button { font-size:12px }
+}
+@media (max-width:820px) {
+  .om-research { flex:auto; overflow:visible }
+}
