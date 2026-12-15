@@ -1,0 +1,65 @@
+.page {
+  --omi-canvas: var(--canvas);
+  --omi-paper: #ffffff;
+  overflow-wrap: anywhere;
+  --omi-ink: #101828;
+  --omi-muted: #5d6b7b;
+  --omi-red: #d94a48;
+  --omi-green: #168b67;
+  --omi-rule: var(--line);
+  background: var(--omi-canvas);
+  color: var(--omi-ink);
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+}
+
+.heroSequence > * {
+  animation: dossier-in 650ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.heroSequence > :nth-child(2) {
+  animation-delay: 80ms;
+}
+
+.heroSequence > :nth-child(3) {
+  animation-delay: 160ms;
+}
+
+.heroSequence > :nth-child(4) {
+  animation-delay: 240ms;
+}
+
+.evidenceRail {
+  position: relative;
+}
+
+.evidenceRail::before {
+  position: absolute;
+  top: 0.45rem;
+  bottom: 0.45rem;
+  left: 0.31rem;
+  width: 1px;
+  content: "";
+  background: var(--omi-rule);
+}
+
+.fineGrain {
+  background-image: radial-gradient(rgba(16, 24, 40, 0.12) 0.55px, transparent 0.55px);
+  background-size: 5px 5px;
+}
+
+@keyframes dossier-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .heroSequence > * {
+    animation: none;
+  }
+}

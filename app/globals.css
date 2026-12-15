@@ -1,0 +1,108 @@
+@import "tailwindcss";
+
+:root {
+  --canvas: #f5f7f5;
+  --ink: #203c36;
+  --muted: #536761;
+  --jade: #316859;
+  --wash: #e6efea;
+  --line: #d9e3de;
+  --edge: inset 0 1px 0 #fff, inset 0 0 0 3px #ffffff40, 0 6px 20px #254d4006;
+  --corner: 14px;
+  --soft: cubic-bezier(.22, 1, .36, 1);
+  --display: "Noto Serif TC", "Songti TC", "Yu Mincho", "PMingLiU", Georgia, serif;
+  --font-geist-sans: "Segoe UI", "PingFang TC", "Microsoft JhengHei", sans-serif;
+  --font-geist-mono: Consolas, monospace;
+}
+@theme inline {
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+html { scroll-behavior: smooth; scroll-padding-top: 85px; }
+body {
+  background: radial-gradient(#23493c09 .7px, transparent .8px) 0 0 / 5px 5px, var(--canvas);
+  color: var(--ink);
+  font-family: var(--font-geist-sans);
+}
+button:not(:disabled), summary { cursor: pointer; }
+:focus-visible { outline: 3px solid #377ba5; outline-offset: 3px; }
+#platform-content:focus { outline: none; }
+::selection { background: #c6e3d6; color: #152e27; }
+
+.surface-porcelain, .surface-paper, .surface-frost, .surface-metal {
+  border: 1px solid var(--line);
+  box-shadow: var(--edge);
+  border-radius: var(--corner);
+}
+.surface-porcelain { background: linear-gradient(125deg, white 60%, #fafcfb); }
+.surface-paper {
+  background: repeating-linear-gradient(115deg, #88733a04 0 1px, transparent 1px 4px), #fcfbf6;
+}
+.surface-frost { background: #fbfefbcc; backdrop-filter: blur(18px) saturate(115%); }
+.surface-metal { background: linear-gradient(165deg, #fff, #edf1f2 62%, #fafcfd); }
+.platform-frame, .platform-bar {
+  width: min(1180px, 92%);
+  margin-inline: auto;
+}
+.platform-frame { padding-block: clamp(20px, 3vw, 42px) 68px; }
+.platform-header {
+  position: sticky;
+  top: 0;
+  z-index: 45;
+  border-width: 0 0 1px;
+  border-radius: 0;
+}
+.platform-skip { position: absolute; top: -120px; padding: 12px; background: white; }
+.platform-skip:focus { top: 6px; z-index: 2; }
+.platform-bar, .platform-brand, .platform-nav, .platform-button, .editorial-actions {
+  display: flex;
+  align-items: center;
+}
+.platform-bar { min-height: 74px; justify-content: space-between; gap: 12px; }
+.platform-brand { gap: 11px; font-size: 21px; font-weight: 700; letter-spacing: .13em; }
+.platform-brand svg { width: 38px; color: var(--jade); }
+.platform-nav { gap: clamp(14px, 2.6vw, 42px); font-size: 15px; font-weight: 500; }
+.platform-nav a { padding-block: 12px; border-bottom: 2px solid transparent; }
+.platform-nav a:hover, .platform-nav [aria-current] { color: var(--jade); border-color: var(--jade); }
+.platform-button {
+  display: inline-flex;
+  gap: 10px;
+  justify-content: center;
+  width: fit-content;
+  border: 1px solid #bbd1c7;
+  background: #ffffffb8;
+  padding: 10px 19px;
+  min-height: 42px;
+  border-radius: 40px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+  box-shadow: inset 0 1px #ffffff45, 0 2px 5px #15453608;
+  transition: transform 340ms var(--soft), background-color 240ms;
+}
+.platform-button:hover { background-color: var(--wash); }
+.platform-button-solid { background: var(--jade); color: white; border-color: #234f41; }
+.platform-button-solid:hover { background-color: #234f41; }
+.platform-button:active { transform: scale(.94); transition-duration: 100ms; }
+.platform-kicker { color: var(--jade); font-size: 13px; letter-spacing: .13em; font-weight: 600; }
+.platform-card {
+  display: block;
+  transition: transform .42s var(--soft), box-shadow .42s var(--soft), border-color .32s;
+}
+.platform-card:hover { transform: translateY(-3px); box-shadow: 0 12px 34px #324b4310; border-color: #a9c6bb; }
+.platform-footer { margin-top: 54px; padding-top: 24px; border-top: 1px solid var(--line); font-size: 12px; letter-spacing: .12em; color: var(--muted); }
+@media (max-width: 800px) {
+  .platform-header { position: relative; }
+  html { scroll-padding-top: 12px; }
+  .platform-bar { flex-wrap: wrap; gap: 0; padding-top: 12px; }
+  .platform-brand { font-size: 17px; gap: 6px; }
+  .platform-brand svg { width: 30px; }
+  .platform-bar .platform-button { min-height: 38px; padding: 7px 14px; font-size: 13px; }
+  .platform-nav { order: 3; width: 100%; justify-content: space-between; font-size: 14px; gap: 5px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: 0s !important; animation: none !important; }
+  .platform-card:hover, .platform-button:active { transform: none; }
+  .cat-trail { display: none; }
+}
