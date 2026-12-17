@@ -1,9 +1,9 @@
 "use client";
 
+import { loadWorldData } from "./worldData";
 import { useEffect, useMemo, useState } from "react";
 import type {
   Feature,
-  FeatureCollection,
   Geometry,
   GeoJsonProperties,
   Position,
@@ -186,16 +186,7 @@ export default function WineCountrySnapshot({
 
     async function loadFeatures() {
       try {
-        const response = await fetch("/wine-atlas/world-countries-lite.geojson");
-
-        if (!response.ok) {
-          throw new Error(`Failed to load country silhouette: ${response.status}`);
-        }
-
-        const geoJson = (await response.json()) as FeatureCollection<
-          Geometry,
-          GeoJsonProperties
-        >;
+        const geoJson = await loadWorldData();
 
         if (!cancelled) {
           setFeatures(geoJson.features ?? []);

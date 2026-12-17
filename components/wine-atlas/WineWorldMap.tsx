@@ -1,5 +1,6 @@
 "use client";
 
+import { loadWorldData } from "./worldData";
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { MouseEvent } from "react";
 
@@ -174,6 +175,10 @@ export default function WineWorldMap({
     null
   );
 
+  const paths = useMemo(
+    () => geoJson?.features.map((feature) => geometryToPath(feature.geometry)) ?? [],
+    [geoJson]
+  );
   const countryMap = useMemo(() => {
     return new Map(
       countries.map((country) => [country.code.toUpperCase(), country])
@@ -217,13 +222,7 @@ export default function WineWorldMap({
 
     async function loadMap() {
       try {
-        const response = await fetch("/wine-atlas/world-countries-lite.geojson");
-
-        if (!response.ok) {
-          throw new Error(`Failed to load world map: ${response.status}`);
-        }
-
-        const data = (await response.json()) as GeoJsonFeatureCollection;
+        const data = (await loadWorldData()) as GeoJsonFeatureCollection;
 
         if (!cancelled) {
           setGeoJson(data);
@@ -387,7 +386,7 @@ export default function WineWorldMap({
         </defs>
 
         {geoJson.features.map((feature, index) => {
-          const pathData = geometryToPath(feature.geometry);
+          const pathData = paths[index];
 
           if (!pathData) {
             return null;
