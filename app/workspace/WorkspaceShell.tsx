@@ -7,13 +7,11 @@ import { motion, useReducedMotion } from "framer-motion";
 import { Connection, SessionBar, WorkspaceContent } from "./Connection";
 import Brand from "../components/Brand";
 import ModuleIcon from "./ModuleIcon";
-import { modules, type ModuleId } from "./modules";
+import { groups, modules, type ModuleId } from "./modules";
 
-const groups = [
-  { label: "工作", ids: ["codex", "ai"] },
-  { label: "學習", ids: ["japanese", "english"] },
-  { label: "研究", ids: ["omi", "ola"] },
-] as const;
+function SymbolIcon({ path }: { path: string }) {
+  return <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={path} /></svg>;
+}
 
 function Rail({ close }: { close?: () => void }) {
   const path = usePathname();
@@ -34,12 +32,12 @@ function Rail({ close }: { close?: () => void }) {
     <div className="rail-content">
       <div className="rail-brand">
         <Brand />
-        {close && <button className="desk-icon" onClick={close} aria-label="關閉導覽">✕</button>}
+        {close && <button className="desk-icon" onClick={close} aria-label="關閉導覽"><SymbolIcon path="M6 6l12 12M18 6 6 18" /></button>}
       </div>
       <nav aria-label="工作台模組">
         {entry("overview")}
         {groups.map(group => (
-          <div key={group.label}>
+          <div key={group.label} data-section={group.name}>
             <p>{group.label}</p>
             {group.ids.map(entry)}
           </div>
@@ -47,7 +45,7 @@ function Rail({ close }: { close?: () => void }) {
       </nav>
       <div className="rail-end">
         <div className="rail-landscape" aria-hidden="true" />
-        <Link href="/">← 回到公開網站</Link>
+        <Link href="/" title="回到公開網站" aria-label="回到公開網站"><SymbolIcon path="M3 11 12 3l9 8M5 10v11h5v-7h4v7h5V10" /><span>回到公開網站</span></Link>
       </div>
     </div>
   );
@@ -56,7 +54,8 @@ function Rail({ close }: { close?: () => void }) {
 export default function WorkspaceShell({ children }: { children: ReactNode }) {
   const drawer = useRef<HTMLDialogElement>(null);
   const path = usePathname();
-  const [expanded, expand] = useState(false);
+  const [widths, setWidths] = useState<Record<string, boolean>>({});
+  const expanded = widths[path] ?? (path !== "/workspace/omi" && path !== "/workspace/ai");
   const market = path === "/workspace/omi";
   const active = modules[path.split("/")[2] as ModuleId];
   useEffect(() => {
@@ -69,7 +68,7 @@ export default function WorkspaceShell({ children }: { children: ReactNode }) {
   }, [path]);
 
   return (
-    <div className="desk" data-market={market} data-compact={market && !expanded}>
+    <div className="desk" data-module={path.split("/")[2]} data-market={market} data-compact={!expanded}>
       <a className="platform-skip" href="#work-area">跳到工作區</a>
       <aside className="workspace-sidebar surface-frost"><Rail /></aside>
       <dialog ref={drawer} className="desk-drawer" aria-label="工作台導覽"
@@ -79,8 +78,10 @@ export default function WorkspaceShell({ children }: { children: ReactNode }) {
       <main id="work-area" tabIndex={-1} className="desk-main" key={path}>
         <Connection>
         <header className="desk-bar">
-          <button className="desk-icon menu-toggle" aria-label="開啟導覽" aria-haspopup="dialog" onClick={() => drawer.current?.showModal()}>☰</button>
-          {market && <button className="rail-toggle desk-icon" aria-label={expanded ? "收合平台導覽" : "展開平台導覽"} aria-expanded={expanded} onClick={() => expand(!expanded)}>{expanded ? "«" : "»"}</button>}
+          <button className="desk-icon menu-toggle" aria-label="開啟導覽" aria-haspopup="dialog" onClick={() => drawer.current?.showModal()}><SymbolIcon path="M3 6h18M3 12h18M3 18h18" /></button>
+          <button className="rail-toggle desk-icon" aria-label={expanded ? "收合平台導覽" : "展開平台導覽"} aria-expanded={expanded} onClick={() => setWidths(prev => ({ ...prev, [path]: !expanded }))}>
+            <SymbolIcon path="M3 4h18v16H3zM9 4v16" />
+          </button>
           <h1>{active?.title ?? "總覽"}</h1>
           <span className="desk-sub">{active?.sub ?? "LULULAB"}</span>
           <SessionBar />

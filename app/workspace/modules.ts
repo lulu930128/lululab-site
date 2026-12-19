@@ -9,3 +9,9 @@ export const modules = {
 
 export type ModuleId = keyof typeof modules;
 export const moduleIds = Object.keys(modules) as ModuleId[];
+
+export const groups = [
+  { label: "工作", name: "Work", ids: ["codex", "ai"] },
+  { label: "學習", name: "Study", ids: ["japanese", "english"] },
+  { label: "研究", name: "Research", ids: ["omi", "ola"] },
+] as const;

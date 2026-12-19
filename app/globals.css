@@ -62,8 +62,20 @@ button:not(:disabled), summary { cursor: pointer; }
 .platform-brand { gap: 11px; font-size: 21px; font-weight: 700; letter-spacing: .13em; }
 .platform-brand svg { width: 38px; color: var(--jade); }
 .platform-nav { gap: clamp(14px, 2.6vw, 42px); font-size: 15px; font-weight: 500; }
-.platform-nav a { padding-block: 12px; border-bottom: 2px solid transparent; }
-.platform-nav a:hover, .platform-nav [aria-current] { color: var(--jade); border-color: var(--jade); }
+.platform-nav a { padding-block: 12px; position: relative; }
+.platform-nav a::after {
+  content: "";
+  position: absolute;
+  bottom: 3px;
+  inset-inline: 0;
+  height: 3px;
+  border-radius: 4px;
+  background: var(--jade);
+  transform: scaleX(0);
+  transition: transform .38s var(--soft);
+}
+.platform-nav a:is(:hover,:focus-visible,[aria-current]) { color: var(--jade); }
+.platform-nav a:is(:hover,:focus-visible,[aria-current])::after { transform: scaleX(1); }
 .platform-button {
   display: inline-flex;
   gap: 10px;

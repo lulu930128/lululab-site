@@ -1,5 +1,7 @@
 .atlas {
   --blue: #356483;
+  --jade: #31567e;
+  --wash: #e8eff6;
   --warning: #895122;
   display: flex;
   flex-direction: column;
@@ -29,7 +31,7 @@
   flex: none;
   padding: 8px var(--gap);
   border-bottom: 1px solid var(--line);
-  background: #f9fcfa;
+  background: linear-gradient(112deg,#fff,#edf3fa);
 }
 .atlas :global(.scroll) {
   overflow: auto;
@@ -107,8 +109,8 @@
   padding-inline: 10px;
 }
 .atlas :global(.filters) :global(.tabs) button[aria-pressed="true"] {
-  background: #e1efe8;
-  color: #184c3e;
+  background: var(--wash);
+  color: var(--jade);
   border-color: #bdd6c9;
 }
 .atlas :global(.columns),
