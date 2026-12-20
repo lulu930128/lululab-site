@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useRead, useRoute, Pending, More } from "./client";
 import {
   domains,
@@ -10,6 +10,7 @@ import {
   type Source,
   type Domain,
   type Brief,
+  type Params,
 } from "./contracts";
 import {
   Health,
@@ -26,6 +27,10 @@ import {
   Stamp,
 } from "./common";
 import { Lane } from "./Companies";
+import { Newsroom, editionLenses, EditionContext } from "./Newsroom";
+import { useReadingEdition } from "./reader";
+import { editionHealth, shortTime } from "./edition";
+import newsCss from "./newsroom.module.css";
 
 function useScope() {
   const { p } = useRoute();
@@ -56,7 +61,12 @@ function Filters({ registry, domainPage = false }: { registry?: Domain[]; domain
     : domains;
   return (
     <div className="filters">
-      <Tabs title="地區視角" items={lenses} value={scope.presentation} onChange={(v) => set("presentation", v)} />
+      <Tabs
+        title="地區視角"
+        items={domainPage ? lenses : editionLenses}
+        value={scope.presentation}
+        onChange={(v) => v === "edition" ? go({}, true) : set("presentation", v)}
+      />
       <div className="tools">
         <Options
           title="國家"
@@ -167,7 +177,17 @@ function Feed() {
     </section>
   );
 }
+function isEdition(p: Params) {
+  return (!p.view || p.view === "home") && !p.presentation && !p.country && !p.domain && !p.feed && !p.region_match && !p.domain_match;
+}
+
 export function Home() {
+  const { p } = useRoute();
+  return isEdition(p) ? <Newsroom /> : <RegionalHome />;
+}
+
+function RegionalHome() {
+  const [expanded, expand] = useState(false);
   const scope = useScope();
   const registry = useRead<Domain[]>("domains");
   const brief = useRead<Brief>("brief", { ...scope, limit: 12 });
@@ -223,13 +243,16 @@ export function Home() {
         </aside>
       </div>
       <Pending read={registry} />
-      <div className="grid4">
-        {registry.data
-          ?.filter((x) => x.active !== false)
-          .map((x) => (
-            <Overview key={x.id} domain={x} />
-          ))}
-      </div>
+      <details onToggle={(e) => expand(e.currentTarget.open)}>
+        <summary>各領域快覽</summary>
+        {expanded && (
+          <div className="grid4">
+            {registry.data?.filter((x) => x.active !== false).map((x) => (
+              <Overview key={x.id} domain={x} />
+            ))}
+          </div>
+        )}
+      </details>
     </>
   );
 }
@@ -357,14 +380,46 @@ export function DomainPage() {
     </>
   );
 }
+function EditionCoverage() {
+  const read = useReadingEdition(useRoute().preview);
+  const health = read.result && editionHealth(read.result);
+  return (
+    <Pending read={read}>
+      {read.data && health && (
+        <>
+          <h3>{health.rows.length ? health.label : "本期精選"}</h3>
+          <p>
+            精選 {read.data.highlights.length} 則，延伸閱讀 {read.data.more_reports?.length ?? 0} 則。
+            經濟日曆 {read.data.calendar.releases.length} 筆（{status(read.data.calendar.status)}）。
+          </p>
+          {!!health.rows.length && <>
+            <small>列出本期主文與相關報導的採集頻道。時間為上次成功採集的台北時間，文章發布時間請見各篇署名。</small>
+            <ul className={newsCss.channelList} aria-label="本期新聞來源">
+              {health.rows.map(({ id, name, row, ok }) => (
+                <li key={id} data-warn={!ok}>
+                  <span>{name}</span>
+                  <strong>{row && (row.status === "healthy" && !ok ? status(row.freshness_status) : status(row.status))}</strong>
+                  {row?.last_success_at ? <time dateTime={row.last_success_at}>{shortTime(row.last_success_at)}</time> : <span>未取得</span>}
+                </li>
+              ))}
+            </ul>
+          </>}
+        </>
+      )}
+    </Pending>
+  );
+}
+
 export function DataPanel() {
-  const { issues } = useRoute();
+  const { issues, p } = useRoute();
   const scope = useScope();
   const domain = scope.domain;
   const fresh = useRead<State & { domains?: Record<string, State> }>("freshness", {});
-  const brief = useRead<Brief>("brief", { ...scope, limit: 12 });
+  const brief = useRead<Brief>("brief", isEdition(p) ? null : { ...scope, limit: 12 });
   return (
     <>
+      {isEdition(p) && <EditionCoverage />}
+      <h3>全站來源狀態</h3>
       <Pending read={fresh}>
         <Health result={fresh.result} full />
         <p>全域與領域數字表示來源健康，特定地區的覆蓋仍可能未知。</p>
@@ -383,7 +438,7 @@ export function DataPanel() {
           ))}
         </>
       )}
-      <h3>摘要與缺口</h3>
+      {!isEdition(p) && <h3>摘要與缺口</h3>}
       <Pending read={brief}>
         <Gaps brief={brief.data} />
         <Health result={brief.result} />
@@ -478,6 +533,7 @@ export function Detail() {
         <>
           <Visual item={x.representative_media ? x : docs[0] || x} />
           <h2>{x.title || x.canonical_title}</h2>
+          {!story && isEdition(p) && (!p.view || p.view === "home") && <EditionContext article={x} />}
           <p>{x.summary || docs[0]?.summary}</p>
           {story ? (
             <>

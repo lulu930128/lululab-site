@@ -6,6 +6,7 @@ import {
   type Article,
   type Company,
   type Envelope,
+  type Newsroom,
   type Args,
 } from "./contracts";
 const stories = [
@@ -30,8 +31,8 @@ const stories = [
   [
     "politics",
     "JP",
-    "松浦市議會通過港區改建首期預算",
-    "本期先進行防波堤評估，後續工程需另行審議。",
+    "太平洋三港簽署航運協議，明年試辦船舶通關資料互認",
+    "首批試辦涵蓋三條貨運航線。各港將按月公布通關時間與運量。",
     "松浦",
     139.7,
     35.7,
@@ -58,8 +59,8 @@ const stories = [
   [
     "politics",
     "US",
-    "沿岸城市開放新航道規劃公聽會登記",
-    "居民可在線上提交意見，會議紀錄將於會後公開。",
+    "沿岸各國展開新一輪海事安全協商",
+    "各方將討論國際航道的通報機制與海上救援分工。",
     "東岸",
     -74,
     40.7,
@@ -67,7 +68,7 @@ const stories = [
   ["hazards", "JP", "離島海域發布長浪提醒", "渡輪班次依港務單位現場評估調整。", "近海", 130, 32],
   ["technology", "FR", "跨國觀測網採用新資料標準", "各站將分批更換通訊設備並保留舊格式。", "歐洲", 2.35, 48.85],
   ["finance", "AU", "遠洋航線恢復夏季班表", "港口公布最新靠泊時刻。", "南港", 151, -34],
-  ["politics", "TW", "沿海自治會公告下季議程", "下一次會議將討論公共運輸與用地。", "未定位", undefined, undefined],
+  ["politics", "TW", "區域海運論壇公告跨境航運新議程", "會議將討論區域救難合作與船員訓練。", "未定位", undefined, undefined],
 ] as const;
 const at = (i: number) => new Date(Date.UTC(2026, 11, 15, 1, 40 - i * 17)).toISOString();
 const articles: Article[] = stories.map(([domain, country, title, summary, place, longitude, latitude], i) => ({
@@ -90,6 +91,45 @@ const articles: Article[] = stories.map(([domain, country, title, summary, place
   },
   location: { label: place, country_code: country, longitude, latitude },
 }));
+const headlines: Newsroom["highlights"] = [0, 1, 2, 4, 5, 6, 8, 9, 10].map((i) => ({
+    ...articles[i],
+    title: stories[i][2],
+    desk: i % 4 === 0 ? "technology" : i % 4 === 1 ? "finance" : "world",
+    source_id: "coast",
+    summary_zh: { text: stories[i][3], method: i === 1 ? "local_model" : "publisher", source_ids: ["coast"] },
+    related_reports: i === 0 ? [{
+      title: "沿岸訊號首度開放，霧港光纜監測站開始運作",
+      source_id: "harbour", representative_source: "霧港通訊", event_id: articles[i].id, published_at: at(2),
+    }] : [],
+  }));
+const edition: Newsroom = {
+  highlights: headlines.slice(0, 6),
+  more_reports: headlines.slice(6),
+  edition_sources: [
+    { source_id: "coast", status: "healthy", freshness_status: "current", last_success_at: at(0) },
+    { source_id: "harbour", status: "degraded", freshness_status: "stale", last_success_at: at(95) },
+  ],
+  calendar: {
+    status: "current",
+    releases: [
+      {
+        id: "cpi-release", release_group: "cpi", country_code: "US", reference_period: "2026-11",
+        status: "released", scheduled_at: at(1), first_observed_at: at(0), acquisition_status: "complete",
+        indicator_id: "US_CPI_HEADLINE_YOY", actual: 2.4, value_suffix: "%",
+      },
+      {
+        id: "tw_cbc-next", release_group: "tw_cbc", country_code: "TW", reference_period: "2026-12-17",
+        status: "scheduled", scheduled_date: "2026-12-17", acquisition_status: "missing",
+        indicator_id: "TW_CBC_DISCOUNT_RATE", actual: null, value_suffix: null,
+      },
+      {
+        id: "pce-next", release_group: "pce", country_code: "US", reference_period: "2026-11",
+        status: "scheduled", scheduled_at: "2026-12-18T13:30:00.000Z", acquisition_status: "missing",
+        indicator_id: "US_PCE_HEADLINE_YOY", actual: null, value_suffix: null,
+      },
+    ],
+  },
+};
 const companies: Company[] = markets.flatMap((exchange, n) =>
   Array.from({ length: 16 }, (_, i) => ({
     id: exchange + i,
@@ -189,6 +229,8 @@ export function example(name: string, a: Args): Envelope<unknown> {
           health: { status: i === 4 ? "failed" : "healthy", last_success_at: at(i) },
         })),
       );
+    case "newsroom":
+      return { ...wrap(edition), profile: "personal_newsroom_v1" };
     case "brief":
       return wrap({
         highlights: rows,
@@ -303,14 +345,18 @@ export function example(name: string, a: Args): Envelope<unknown> {
               ? { discount_rate: 2, secured_rate: 2.375, short_rate: 4.25 }
               : undefined,
       };
+      const future = edition.calendar.releases.find(
+        (r) => r.status === "scheduled" && r.release_group === group,
+      );
+      const next = future && { ...future, observations: [] };
       return {
         ...wrap(
           name === "calendar"
-            ? [release]
+            ? next ? [release, next] : [release]
             : name === "indicators"
               ? [indicator]
               : name === "release"
-                ? release
+                ? next && a.id === next.id ? next : release
                 : [
                     observation(0),
                     ...(a.history ? [{ ...observation(0), actual: 2.3, revision_number: 0 }] : []),

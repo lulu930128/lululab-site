@@ -105,6 +105,45 @@ export type Article = {
   entity_context?: { role?: string };
   evidence_role?: string;
 };
+export type Desk = "technology" | "finance" | "world";
+export type Report = Pick<Article, "representative_source" | "representative_url" | "source_attribution"
+  | "source_id" | "published_at" | "last_updated_at" | "rights"> & {
+  title: string;
+  credit_author?: string;
+  license_url?: string;
+};
+export type Headline = Article & Report & {
+  desk: Desk;
+  related_reports?: (Report & { event_id: string })[];
+  summary_zh?: { text: string; method: "local_model" | "publisher"; source_ids: string[] };
+};
+export type EditionRelease = {
+  id: string;
+  country_code: "US" | "TW";
+  release_group: string;
+  reference_period: string;
+  status: "released" | "due" | "scheduled";
+  acquisition_status: string;
+  scheduled_at?: string | null;
+  scheduled_date?: string;
+  first_observed_at?: string | null;
+  release_stage_label?: string | null;
+  indicator_id: string;
+  actual: number | null;
+  value_suffix: string | null;
+};
+export type EditionSource = {
+  source_id: string;
+  status: "healthy" | "degraded" | "failed" | "unknown" | "disabled";
+  freshness_status: "current" | "stale" | "missing";
+  last_success_at: string | null;
+};
+export type Newsroom = {
+  highlights: Headline[];
+  more_reports?: Headline[];
+  edition_sources?: EditionSource[];
+  calendar: { status: string; releases: EditionRelease[] };
+};
 export type Brief = {
   highlights: Article[];
   selection?: { selected_count?: number; requested_count?: number; coverage_gaps?: string[] };

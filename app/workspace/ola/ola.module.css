@@ -371,7 +371,7 @@
   border-radius: 6px;
   margin: 16px 0;
 }
-.atlas svg {
+.atlas :global(.ocean) svg {
   width: 100%;
   min-width: 540px;
 }
@@ -388,7 +388,7 @@
 .atlas :global(.zoom) {
   margin-top: 6px;
 }
-.atlas svg text {
+.atlas :global(.ocean) svg text {
   font: 600 17px var(--font-geist-sans);
   fill: var(--ink);
   paint-order: stroke;
@@ -396,11 +396,11 @@
   stroke-width: 4px;
   stroke-linejoin: round;
 }
-.atlas svg g[role] {
+.atlas :global(.ocean) svg g[role] {
   cursor: pointer;
 }
-.atlas svg g:focus circle,
-.atlas svg g:hover circle {
+.atlas :global(.ocean) svg g:focus circle,
+.atlas :global(.ocean) svg g:hover circle {
   fill: #ca6928;
 }
 @media (max-width: 1120px) {
@@ -473,14 +473,14 @@
   .atlas :global(.ocean) svg {
     min-width: 100%;
   }
-  .atlas svg circle {
+  .atlas :global(.ocean) svg circle {
     r: 9px;
   }
-  .atlas svg circle:hover,
-  .atlas svg circle:focus {
+  .atlas :global(.ocean) svg circle:hover,
+  .atlas :global(.ocean) svg circle:focus {
     r: 12px;
   }
-  .atlas svg text {
+  .atlas :global(.ocean) svg text {
     display: none;
   }
   .atlas :global(.filters) label {
