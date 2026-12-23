@@ -2,18 +2,18 @@ import Image from "next/image";
 import { useState } from "react";
 import { useRoute } from "./client";
 import { useReadingEdition } from "./reader";
-import { Tabs, status, time } from "./common";
-import { lenses, safeLink, type Article, type Desk, type EditionRelease, type Headline, type Newsroom as Edition, type Report } from "./contracts";
+import { status, time } from "./common";
+import { safeLink, type Article, type Desk, type EditionRelease, type Headline, type Newsroom as Edition, type Report } from "./contracts";
 import { deskNames, editionHealth, filterEdition, releaseLabel, releaseRoute, releaseTime, releaseValue, shortTime } from "./edition";
 import { NewsHorizon } from "./NewsHorizon";
 import css from "./newsroom.module.css";
 
-export const editionLenses = { edition: "精選", ...lenses };
+
 const desks: Desk[] = ["technology", "finance", "world"];
 const sections = {
   technology: { title: "科技產業", domain: "technology", more: "科技領域" },
   finance: { title: "市場動態", domain: "finance", more: "金融領域" },
-  world: { title: "國際情勢", domain: "politics", more: "全球政治" },
+  world: { title: "國際情勢", domain: "", more: "全球報導" },
 };
 const marks = {
   technology: "M5 5H19V19H5ZM9 9H15V15H9ZM2 9h3M2 15h3M19 9h3M19 15h3M9 2v3M15 2v3M9 19v3M15 19v3",
@@ -226,7 +226,7 @@ function Calendar({ calendar }: { calendar: Edition["calendar"] }) {
 
 function Front({ edition }: { edition: Edition }) {
   const { go, p } = useRoute();
-  const [text, setText] = useState("");
+  const { localFilter: text, setLocalFilter: setText } = useRoute();
   const mode = p.reading === "compare" || p.reading === "zh" ? p.reading : "all";
   const topic = desks.find(key => key === p.desk) || "";
   const latest = p.sort === "latest";
@@ -261,7 +261,7 @@ function Front({ edition }: { edition: Edition }) {
         <div className={css.refine} role="group" aria-label="篩選本期新聞">
           <label>
             <Mark name="search" />
-            <input type="search" placeholder="搜尋本期" aria-label="搜尋本期標題、摘要或媒體" autoComplete="off"
+            <input type="search" placeholder="篩選本期" aria-label="篩選本期標題、摘要或媒體" autoComplete="off"
               spellCheck={false} maxLength={100} value={text} onChange={e => setText(e.target.value)} />
           </label>
           <select aria-label="新聞主題" value={topic} onChange={e => go({ desk: e.target.value })}>
@@ -314,7 +314,7 @@ function Front({ edition }: { edition: Edition }) {
             <section key={desk} data-desk={desk} aria-label={section.title}>
               <div className={css.bar}>
                 <h2><Mark name={desk} size={21} />{section.title}</h2>
-                <button onClick={() => go({ view: "domain", presentation: "global", domain: section.domain }, true)}>
+                <button onClick={() => go({ view: "news", presentation: "global", domain: section.domain }, true)}>
                   {section.more}<Mark name="arrow" />
                 </button>
               </div>
@@ -350,9 +350,10 @@ export function Newsroom() {
   return (
     <div className={css.edition}>
       <div className="filters">
-        <Tabs title="地區視角" items={editionLenses} value="edition" onChange={(v) => {
-          if (v !== "edition") go({ presentation: v, region_match: v === "taiwan_us_focus" ? "related" : "direct" }, true);
-        }} />
+        <div className="tools"><h2>近七日精選</h2>
+          <button className="text" onClick={()=>go({view:"news"},true)}>瀏覽全部新聞 →</button>
+          <button className="text" onClick={()=>go({view:"stocks"},true)}>公司研究 →</button>
+        </div>
         {result && health && (
           <div className={css.fresh}>
             <span>編整於 {time(result.generated_at)}</span>

@@ -31,7 +31,7 @@
   flex: none;
   padding: 8px var(--gap);
   border-bottom: 1px solid var(--line);
-  background: linear-gradient(112deg,#fff,#edf3fa);
+  background: linear-gradient(112deg, #fff, #edf3fa);
 }
 .atlas :global(.scroll) {
   overflow: auto;
@@ -499,4 +499,203 @@
   .atlas button {
     transition: none;
   }
+}
+
+.atlas :global(.scroll) {
+  flex: 1;
+  padding-inline: max(var(--gap), (100% - 1680px) / 2);
+  overflow-wrap: anywhere;
+}
+.atlas :global(.strip) {
+  padding-inline: max(var(--gap), (100% - 1680px) / 2);
+  background: #ffffffed;
+}
+.atlas :global(.strip) :global(.tabs) button[aria-pressed="true"] {
+  color: var(--jade);
+  background: transparent;
+  border-radius: 0;
+  box-shadow: 0 3px var(--jade);
+  font-weight: 750;
+}
+.atlas :global(.finder) {
+  text-align: left;
+  color: var(--jade);
+  border-color: #bccfe2;
+  background: #f4f8fc;
+}
+.atlas kbd {
+  margin-left: clamp(10px, 5vw, 90px);
+  color: var(--muted);
+}
+.atlas :global(.filters) h2,
+.atlas header h2 {
+  margin: 0;
+}
+.atlas :global(.explore) {
+  margin: 16px 0;
+  background: #ffffffed;
+  padding: 14px 18px;
+  border-radius: var(--corner);
+  border: 1px solid var(--line);
+}
+.atlas :global(.explore) :global(.filters) {
+  margin: 0 0 10px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+}
+.atlas :global(.explore) details[open] {
+  width: 100%;
+}
+.atlas :global(.explore) summary {
+  color: var(--jade);
+  cursor: pointer;
+  padding: 7px;
+}
+.atlas :global(.lookup) {
+  flex: 1;
+  min-width: min(100%, 360px);
+}
+.atlas :global(.lookup) input {
+  flex: 1;
+  min-width: 125px;
+  max-width: 450px;
+}
+.atlas :global(.lookup) button:first-of-type {
+  background: var(--jade);
+  color: white;
+}
+.atlas :global(.identity) {
+  padding: 18px 22px;
+  border-radius: var(--corner);
+  margin-bottom: var(--gap);
+  background: linear-gradient(105deg, #203e61, #31567e);
+  color: white;
+  font-variant-numeric: tabular-nums;
+}
+.atlas :global(.identity) small {
+  color: #d5e7f9;
+  letter-spacing: 0.05em;
+}
+.atlas :global(.identity) h2 {
+  font-size: clamp(22px, 2vw, 32px);
+  color: white;
+}
+.atlas :global(.identity) button {
+  color: #eaf3fc;
+}
+.atlas :global(.identity) button[aria-pressed="true"] {
+  background: white;
+  color: #203e61;
+}
+.atlas :global(.identity) button:hover {
+  color: #203e61;
+}
+.atlas :global(.bulletin) {
+  margin-top: var(--gap);
+}
+.atlas :global(.readings) {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 155px), 1fr));
+  gap: 10px;
+  margin: 16px 0;
+}
+.atlas :global(.readings) > div {
+  border-left: 3px solid var(--blue);
+  padding-left: 12px;
+}
+.atlas :global(.readings) strong,
+.atlas :global(.nextRelease) b {
+  display: block;
+  color: var(--jade);
+  font: 600 24px/1.6 var(--display);
+}
+.atlas :global(.nextRelease) {
+  text-align: left;
+  background: var(--wash);
+  padding: 12px 16px;
+  width: 100%;
+  margin-bottom: 16px;
+}
+.atlas :global(.nextRelease) b {
+  font-size: 19px;
+}
+.atlas [data-selected="true"] {
+  background: var(--wash);
+  box-shadow: inset 3px 0 var(--jade);
+  padding-inline: 12px;
+}
+.atlas :focus-visible {
+  outline: 3px solid #3875ae;
+  outline-offset: -2px;
+}
+.atlas :global(.identity) :focus-visible {
+  outline-color: #dcad5e;
+}
+.atlas dialog {
+  overflow: auto;
+}
+.atlas dialog section {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 960px) {
+  .atlas :global(.macro) > aside {
+    grid-row: 1;
+  }
+  .atlas :global(.macro) > aside section {
+    max-height: 32dvh;
+    overflow: auto;
+  }
+}
+@media (max-width: 800px) {
+  .atlas :global(.strip) :global(.tabs) {
+    padding-bottom: 4px;
+    justify-content: space-between;
+    width: 100%;
+  }
+  .atlas :global(.strip) :global(.tabs) button {
+    padding-inline: 5px;
+  }
+  .atlas :global(.strip) strong {
+    font-size: 11px;
+  }
+  .atlas :global(.strip) :global(.tools) button {
+    font-size: 12px;
+    padding-inline: 4px;
+  }
+  .atlas kbd {
+    margin-left: 2px;
+  }
+  .atlas dialog {
+    height: 100dvh;
+    max-height: 100dvh;
+    border-radius: 0;
+  }
+  .atlas :global(.identity),
+  .atlas :global(.explore) {
+    padding: 12px;
+  }
+  .atlas :global(.identity) :global(.tabs) {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .atlas :global(.identity) button {
+    padding-inline: 5px;
+  }
+  .atlas :global(.lookup) label {
+    flex: 0 0 auto;
+  }
+  .atlas :global(.lookup) input {
+    font-size: 16px;
+  }
+  .atlas :global(.explore) :global(.tabs) {
+    flex-wrap: wrap;
+  }
+  .atlas :global(.explore) :global(.filters) :global(.tabs) button {
+    padding-inline: 7px;
+  }
+}
+
+.atlas button:global(.proof) {
+  margin-inline-start: 10px;
+  font-size: 14px;
 }

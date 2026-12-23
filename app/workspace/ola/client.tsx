@@ -16,6 +16,11 @@ export type Route = {
   p: Params;
   go: (changes: Params, reset?: boolean) => void;
   close: () => void;
+  back: () => void;
+  backLabel: string;
+  localFilter: string;
+  setLocalFilter: (value: string) => void;
+  epoch: number;
   preview: boolean;
   issues: Record<string, string>;
   report: Dispatch<SetStateAction<Record<string, string>>>;
@@ -26,13 +31,13 @@ type Page<T> = { result?: Envelope<T>; error?: string; loading: boolean; ended?:
 type Session = Map<string, Envelope<unknown>>;
 export const Cache = createContext<Session>(null!);
 
-export function useRead<T>(op: Operation, args: Args | null = {}) {
+export function useRead<T>(op: Operation, args: Args | null = {}, pageSize?: number) {
   const { preview, report } = useRoute();
   const id = useId();
   const cache = useContext(Cache);
   const read = useAtlasReader(preview);
   const key = JSON.stringify([op, args]);
-  const [request, change] = useState({ key, seq: 0, cursor: "" });
+  const [request, change] = useState<{key:string;seq:number;cursor:string;limit?:number}>({ key, seq: 0, cursor: "" });
   if (request.key !== key) change({ key, seq: 0, cursor: "" });
   const [page, set] = useState<Page<T> & { key: string }>({ key, loading: true });
   const [stop, halt] = useState("");
@@ -67,7 +72,7 @@ export function useRead<T>(op: Operation, args: Args | null = {}) {
           set({ key, loading: false, result: saved });
           return;
         }
-        const input = cursor ? { ...params, cursor } : params;
+        const input = cursor ? { ...params, cursor, limit:request.limit??params.limit } : params;
         const response = await read<T>(op, input, ctl.signal);
         if (ctl.signal.aborted) return;
         response.pagesRead = (cursor ? saved?.pagesRead || 0 : 0) + 1;
@@ -118,7 +123,7 @@ export function useRead<T>(op: Operation, args: Args | null = {}) {
     halt("");
     if (next && current.result) cache.set(key, current.result);
     set({ key, loading: true, result: next ? current.result : undefined });
-    change({ key, cursor: next, seq: seq + 1 });
+    change({ key, cursor: next, seq: seq + 1, limit:pageSize });
   }
   const next = current.result?.pagination?.next_cursor;
   return {

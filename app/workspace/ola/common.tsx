@@ -135,7 +135,13 @@ export function Tabs({
     </nav>
   );
 }
-export function Health({ result, full = false }: { result?: State & { generated_at?: string }; full?: boolean }) {
+export function Health({
+  result,
+  full = false,
+}: {
+  result?: State & { generated_at?: string };
+  full?: boolean;
+}) {
   if (!result) return null;
   const { coverage: c, freshness: f, warnings: w } = result;
   return (
@@ -148,7 +154,8 @@ export function Health({ result, full = false }: { result?: State & { generated_
       {full && (
         <>
           <span>
-            來源成功 {c?.successful_sources ?? "—"} / {c?.expected_sources ?? "—"}　失敗 {c?.failed_sources ?? "—"}
+            來源成功 {c?.successful_sources ?? "—"} / {c?.expected_sources ?? "—"}　失敗{" "}
+            {c?.failed_sources ?? "—"}
             　停用 {c?.disabled_sources ?? "—"}
           </span>
           <span>產生 {time(result.generated_at)}</span>
@@ -190,32 +197,54 @@ export function Visual({ item }: { item: Article }) {
   );
 }
 export function CompanyLink({ item, market }: { item: Company; market?: string }) {
-  const { go } = useRoute();
+  const { go, p } = useRoute();
   const stocks =
     item.securities?.filter((s) => s.exchange && s.ticker && (!market || market === s.exchange)) || [];
   return (
     <>
       {stocks.length
-        ? stocks.map((s) => (
-            <button
-              className="text"
-              key={s.exchange + s.ticker}
-              onClick={() => go({ view: "company", exchange: s.exchange, symbol: s.ticker }, true)}
-            >
-              {item.canonical_name} · {s.exchange} {s.ticker}
-            </button>
-          ))
+        ? stocks.map((s) =>
+            p.view === "company" && !p.panel && p.exchange === s.exchange && p.symbol === s.ticker ? (
+              <span key={s.exchange + s.ticker}>
+                {s.exchange} {s.ticker}
+              </span>
+            ) : (
+              <button
+                className="text"
+                data-anchor={"stock-" + s.exchange + "-" + s.ticker}
+                key={s.exchange + s.ticker}
+                onClick={() => go({ view: "company", exchange: s.exchange, symbol: s.ticker }, true)}
+              >
+                {item.canonical_name} · {s.exchange} {s.ticker}
+              </button>
+            ),
+          )
         : item.canonical_name}
     </>
   );
 }
-export function DocumentRow({ item: d }: { item: Article }) {
+export function DocumentRow({
+  item: d,
+  compact,
+  proof = false,
+}: {
+  item: Article;
+  compact?: boolean;
+  proof?: boolean;
+}) {
+  const { go } = useRoute();
   return (
     <article>
       <small>
         {d.authority_class && label({ official: "官方" }, d.authority_class) + " · "}
         {d.source_attribution || d.source_name || d.source_id}　
         <Stamp title={d.published_at ? "發布" : "收錄"} value={d.published_at || d.observed_at} />
+        {d.fetched_at && (
+          <>
+            {" "}
+            · <Stamp title="取得" value={d.fetched_at} />
+          </>
+        )}
       </small>
       <h3>
         <LinkOut url={d.canonical_url}>{d.title}</LinkOut>
@@ -223,11 +252,28 @@ export function DocumentRow({ item: d }: { item: Article }) {
       {d.rights?.requires_unmodified_display ? (
         <small>依來源規範保留原始標題與連結</small>
       ) : (
-        d.summary && <p>{d.summary}</p>
+        d.summary &&
+        (compact ? (
+          <details>
+            <summary>閱讀摘要</summary>
+            <p>{d.summary}</p>
+          </details>
+        ) : (
+          <p>{d.summary}</p>
+        ))
       )}
       <small>
         {d.evidence_role || d.entity_context?.role} {d.publisher && "原始出版者 " + d.publisher}
       </small>
+      {proof && d.id && (
+        <button
+          className="text proof"
+          data-anchor={"doc-" + d.id}
+          onClick={() => go({ detail: "document", id: d.id })}
+        >
+          查證來源 →
+        </button>
+      )}
       {!!d.companies?.length && (
         <>
           <div className="tools">
@@ -254,7 +300,15 @@ export function DocumentRow({ item: d }: { item: Article }) {
     </article>
   );
 }
-export function Row({ item: x, story = false, lead = false }: { item: Article; story?: boolean; lead?: boolean }) {
+export function Row({
+  item: x,
+  story = false,
+  lead = false,
+}: {
+  item: Article;
+  story?: boolean;
+  lead?: boolean;
+}) {
   const { go } = useRoute();
   return (
     <article className={lead ? "lead" : "row"}>
@@ -277,14 +331,14 @@ export function Row({ item: x, story = false, lead = false }: { item: Article; s
         )}
       </small>
       <h3>
-        <button onClick={() => go({ detail: story ? "story" : "event", id: x.id })}>
+        <button data-anchor={x.id} onClick={() => go({ detail: story ? "story" : "event", id: x.id })}>
           {x.title || x.canonical_title}
         </button>
       </h3>
       {x.summary && <p>{x.summary}</p>}
       <small>
-        {x.representative_publisher || x.representative_source}　{x.independent_source_count ?? "—"} 個獨立來源 ·{" "}
-        {x.evidence_count ?? x.document_count ?? "—"} 份文件
+        {x.representative_publisher || x.representative_source}　{x.independent_source_count ?? "—"}{" "}
+        個獨立來源 · {x.evidence_count ?? x.document_count ?? "—"} 份文件
       </small>
       {lead && (
         <div className="tools">
@@ -308,15 +362,20 @@ export function Targets({ result }: { result?: Envelope<unknown> }) {
       {c && (
         <div>
           <small>
-            {c.scope === "all_eligible_targets" ? "全部合格標的" : c.scope === "stock" ? "指定股票" : "有限範圍"} ·{" "}
-            {label({ best_effort: "盡力覆蓋", bounded_window: "有限期間" }, c.guarantee)}
+            {c.scope === "all_eligible_targets"
+              ? "全部合格標的"
+              : c.scope === "stock"
+                ? "指定股票"
+                : "有限範圍"}{" "}
+            · {label({ best_effort: "盡力覆蓋", bounded_window: "有限期間" }, c.guarantee)}
           </small>
           {(c.registered_targets != null || c.enabled_targets != null) && (
             <p>
               <small>
                 已註冊 {c.registered_targets ?? "—"} · 啟用 {c.enabled_targets ?? "—"} /{" "}
                 {c.eligible_targets ?? "—"} · 近期成功 {c.recent_success_targets ?? "—"} · 當前文章{" "}
-                {c.current_targets ?? "—"} · 無資料 {c.no_data_targets ?? "—"} · 失敗 {c.failed_targets ?? "—"}
+                {c.current_targets ?? "—"} · 無資料 {c.no_data_targets ?? "—"} · 失敗{" "}
+                {c.failed_targets ?? "—"}
               </small>
             </p>
           )}

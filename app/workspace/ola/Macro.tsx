@@ -28,8 +28,19 @@ function scheduled(r: Release) {
 function Calendar({ group }: { group: string }) {
   const read = useRead<Release[]>("calendar", { group, limit: 30 }),
     { go } = useRoute();
+  const upcoming = read.data
+    ?.filter((r) => r.status === "scheduled")
+    .sort((a, b) =>
+      (a.scheduled_at || a.scheduled_date || "").localeCompare(b.scheduled_at || b.scheduled_date || ""),
+    )[0];
   return (
     <section>
+      {upcoming && (
+        <button className="nextRelease" onClick={() => go({ release: upcoming.id })}>
+          下次預定發布 · {upcoming.reference_period}
+          <b>{scheduled(upcoming)}</b>
+        </button>
+      )}
       <h2>發布日曆</h2>
       <small>前 7 天至未來 30 天 · 台北</small>
       {read.data?.map((r) => (
@@ -178,6 +189,21 @@ function Current({ group }: { group: string }) {
         ) : (
           !id && defs.result && <p>尚未取得預期發布，不推測本期數值。</p>
         )}
+        {r?.observations?.length ? (
+          <div className="readings">
+            {r.observations.slice(0, 3).map((o) => (
+              <div key={o.indicator_id}>
+                <small>
+                  {defs.data?.find((i) => i.id === o.indicator_id)?.name || o.name} · {basis(o)}
+                </small>
+                <strong>{value(o.actual, o)}</strong>
+                <small>
+                  統計期 {o.reference_period} · 取得 {time(o.fetched_at)}
+                </small>
+              </div>
+            ))}
+          </div>
+        ) : null}
         <div className="table" tabIndex={0} role="region" aria-label="本期數值">
           <table>
             <thead>
@@ -232,6 +258,7 @@ export default function Macro() {
   return (
     <>
       <div className="filters">
+        <h2>經濟日曆與指標</h2>
         <Tabs
           title="總經國家"
           value={country}
@@ -248,7 +275,7 @@ export default function Macro() {
         )}
       </div>
       {options ? (
-        <div className="columns" key={group}>
+        <div className="columns macro" key={group}>
           <div>
             <Current group={group} />
           </div>

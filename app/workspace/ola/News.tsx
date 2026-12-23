@@ -1,11 +1,11 @@
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import { useRead, useRoute, Pending, More } from "./client";
 import {
   domains,
   lenses,
   feeds,
   type State,
-  type Company,
+  periods,
   type Article,
   type Source,
   type Domain,
@@ -18,7 +18,6 @@ import {
   Tabs,
   Options,
   DocumentRow,
-  CompanyLink,
   Visual,
   LinkOut,
   label,
@@ -26,82 +25,195 @@ import {
   status,
   Stamp,
 } from "./common";
-import { Lane } from "./Companies";
-import { Newsroom, editionLenses, EditionContext } from "./Newsroom";
+import { Lane, Lookup, Directory, MarketBrief } from "./Companies";
+import MapPage from "./Map";
+import { Newsroom, EditionContext } from "./Newsroom";
 import { useReadingEdition } from "./reader";
 import { editionHealth, shortTime } from "./edition";
 import newsCss from "./newsroom.module.css";
 
 function useScope() {
   const { p } = useRoute();
-  const home = p.view !== "domain";
+  const home = !p.view || p.view === "home";
   const start = home && !p.country && !p.presentation;
   return {
     presentation: p.presentation || (start ? "taiwan_us_focus" : "global"),
-    domain: p.domain || (home ? undefined : "finance"),
+    domain: p.domain || (p.view === "domain" ? "finance" : undefined),
     country: p.view === "macro" ? undefined : p.country || undefined,
     region_match: p.region_match || (start ? "related" : "direct"),
     domain_match: p.domain_match || "primary",
   };
 }
-function Filters({ registry, domainPage = false }: { registry?: Domain[]; domainPage?: boolean }) {
-  const scope = useScope(),
-    { go } = useRoute();
-  function set(key: string, value: string) {
-    go({
-      presentation: scope.presentation,
-      region_match: scope.region_match,
-      domain_match: scope.domain_match,
-      [key]: value,
-      feed: "",
-    });
-  }
+function eventRange(p: Params) {
+  return Object.hasOwn(periods, p.range) ? p.range : p.view === "map" ? "live" : "all";
+}
+function Filters({ registry }: { registry?: Domain[] }) {
+  const { p, go } = useRoute(),
+    scope = useScope();
+  const event = p.view === "map" || p.view === "domain" || p.mode === "events";
+  const range = eventRange(p);
   const options = registry
     ? Object.fromEntries(registry.filter((d) => d.active !== false).map((d) => [d.id, d.label_zh_hant]))
     : domains;
+  function set(changes: Params) {
+    go({
+      view: p.view === "map" ? "map" : "news",
+      mode: event ? "events" : "",
+      presentation: scope.presentation,
+      domain: scope.domain || "",
+      region_match: scope.region_match,
+      domain_match: scope.domain_match,
+      range,
+      selected: "",
+      ...changes,
+    });
+  }
+  const advanced = [
+    [scope.country, "國家 " + scope.country, { country: "" }],
+    [scope.region_match === "related", "含相關新聞", { region_match: "direct" }],
+    [scope.domain_match === "any", "含次分類", { domain_match: "primary" }],
+    [p.feed && !event, label(feeds, p.feed), { feed: "" }],
+  ] as const;
   return (
-    <div className="filters">
-      <Tabs
-        title="地區視角"
-        items={domainPage ? lenses : editionLenses}
-        value={scope.presentation}
-        onChange={(v) => v === "edition" ? go({}, true) : set("presentation", v)}
-      />
-      <div className="tools">
-        <Options
-          title="國家"
-          items={{
-            "": "不限",
-            TW: "台灣",
-            US: "美國",
-            JP: "日本",
-            ...(scope.country && !["TW", "US", "JP"].includes(scope.country)
-              ? { [scope.country]: scope.country }
-              : {}),
-          }}
-          value={scope.country || ""}
-          onChange={(v) => set("country", v)}
+    <div className="explore">
+      <div className="filters">
+        <Tabs
+          title="新聞類型"
+          items={{ reports: "報導", events: "事件" }}
+          value={event ? "events" : "reports"}
+          onChange={(mode) => set({ view: "news", mode, selected: p.selected })}
+        />
+        <Tabs
+          title="地區視角"
+          items={lenses}
+          value={scope.presentation}
+          onChange={(presentation) => set({ presentation })}
         />
         <Options
-          title="地區"
-          items={{ direct: "當地新聞", related: "相關新聞" }}
-          value={scope.region_match}
-          onChange={(v) => set("region_match", v)}
-        />
-        <Options
-          title="領域"
-          items={domainPage ? options : { "": "全部", ...options }}
+          title="主題"
+          items={{ "": "全部主題", ...options }}
           value={scope.domain || ""}
-          onChange={(v) => set("domain", v)}
-        />
-        <Options
-          title="分類"
-          items={{ primary: "主要領域", any: "含次分類" }}
-          value={scope.domain_match}
-          onChange={(v) => set("domain_match", v)}
+          onChange={(domain) => set({ domain })}
         />
       </div>
+      <div className="tools">
+        {event && (
+          <>
+            <Tabs
+              title="事件檢視"
+              items={{ news: "清單", map: "地圖" }}
+              value={p.view === "map" ? "map" : "news"}
+              onChange={(view) => set({ view, selected: p.selected })}
+            />
+            <Tabs
+              title="事件時間窗"
+              value={range}
+              items={{ live: "最新 6 小時", "24h": "24 小時", "7d": "7 天", "30d": "30 天", all: "全部" }}
+              onChange={(range) => set({ range })}
+            />
+          </>
+        )}
+        <details>
+          <summary>進階篩選</summary>
+          <div className="tools">
+            <Options
+              title="國家"
+              items={{
+                "": "不限",
+                TW: "台灣",
+                US: "美國",
+                JP: "日本",
+                ...(scope.country && !["TW", "US", "JP"].includes(scope.country)
+                  ? { [scope.country]: scope.country }
+                  : {}),
+              }}
+              value={scope.country || ""}
+              onChange={(country) => set({ country })}
+            />
+            <Options
+              title="地區"
+              items={{ direct: "當地新聞", related: "相關新聞" }}
+              value={scope.region_match}
+              onChange={(region_match) => set({ region_match })}
+            />
+            <Options
+              title="分類"
+              items={{ primary: "主要領域", any: "含次分類" }}
+              value={scope.domain_match}
+              onChange={(domain_match) => set({ domain_match })}
+            />
+            {!event && (
+              <Options
+                title="獨立頻道"
+                items={{ "": "自動", ...feeds }}
+                value={p.feed || ""}
+                onChange={(feed) => set({ feed })}
+              />
+            )}
+          </div>
+        </details>
+        {advanced.map(([active, name, changes]) =>
+          active ? (
+            <button key={name} onClick={() => set(changes as Params)}>
+              {name} ×
+            </button>
+          ) : null,
+        )}
+        {scope.domain && (
+          <button onClick={() => set({ domain: "" })}>{label(options, scope.domain)} ×</button>
+        )}
+        {scope.presentation !== "global" && (
+          <button onClick={() => set({ presentation: "global" })}>
+            {label(lenses, scope.presentation)} ×
+          </button>
+        )}
+        <button
+          className="text"
+          onClick={() =>
+            go({ view: p.view === "map" ? "map" : "news", mode: event ? "events" : "", range: "all" }, true)
+          }
+        >
+          清除篩選
+        </button>
+      </div>
     </div>
+  );
+}
+export function Explorer() {
+  const { p, epoch } = useRoute();
+  const scope = useScope();
+  const registry = useRead<Domain[]>("domains");
+  const domain = registry.data?.find((d) => d.id === scope.domain && d.active !== false);
+  const h = periods[eventRange(p) as keyof typeof periods];
+  const from = h ? new Date(epoch - h * 3600000).toISOString() : undefined;
+  return (
+    <>
+      <Filters registry={registry.data} />
+      <Pending read={registry} />
+      {p.view === "map" || p.view === "domain" || p.mode === "events" ? (
+        <div className={p.view === "map" ? "" : "columns"}>
+          <MapPage
+            args={{ ...scope, from }}
+            title={domain?.label_zh_hant}
+            description={domain?.description}
+          />
+          {p.view !== "map" && (
+            <aside>
+              {scope.domain === "finance" && <Finance />}
+              {scope.domain ? (
+                <Sources domain={scope.domain} />
+              ) : (
+                <section>
+                  <h2>查證範圍</h2>選擇主題可查看該領域的來源與缺口。
+                </section>
+              )}
+            </aside>
+          )}
+        </div>
+      ) : (
+        <Reports />
+      )}
+    </>
   );
 }
 function Gaps({ brief }: { brief?: Brief }) {
@@ -157,14 +269,14 @@ function Overview({ domain }: { domain: Domain }) {
   );
 }
 function Feed() {
-  const { go, p } = useRoute(),
+  const { p, go } = useRoute(),
     scope = useScope();
   const source = p.feed || (scope.presentation === "us_focus" ? "fed-board-press" : "cna-finance");
   const read = useRead<Article[]>("documents", { source, limit: 8 });
   return (
     <section>
       <h2>市場消息</h2>
-      <Options title="來源" items={feeds} value={source} onChange={(feed) => go({ feed })} />
+      <small>{label(feeds, source)} · 獨立頻道，不套用地區與主題。可在進階篩選切換。</small>
       <Pending read={read}>
         {read.data?.map((d) => (
           <DocumentRow key={d.id} item={d} />
@@ -178,15 +290,28 @@ function Feed() {
   );
 }
 function isEdition(p: Params) {
-  return (!p.view || p.view === "home") && !p.presentation && !p.country && !p.domain && !p.feed && !p.region_match && !p.domain_match;
+  return (
+    (!p.view || p.view === "home") &&
+    !p.presentation &&
+    !p.country &&
+    !p.domain &&
+    !p.feed &&
+    !p.region_match &&
+    !p.domain_match
+  );
 }
 
 export function Home() {
-  const { p } = useRoute();
-  return isEdition(p) ? <Newsroom /> : <RegionalHome />;
+  return (
+    <>
+      <Newsroom />
+      <MarketBrief />
+    </>
+  );
 }
 
-function RegionalHome() {
+function Reports() {
+  const { p } = useRoute();
   const [expanded, expand] = useState(false);
   const scope = useScope();
   const registry = useRead<Domain[]>("domains");
@@ -198,7 +323,6 @@ function RegionalHome() {
     lead = events.data?.find((e) => e.id === highlight?.id) || highlight;
   return (
     <>
-      <Filters registry={registry.data} />
       <div className="columns">
         <div>
           <section className="surface-paper front">
@@ -212,19 +336,19 @@ function RegionalHome() {
               {health.result && (
                 <small>
                   全站來源成功 {health.result.coverage?.successful_sources ?? "—"} /{" "}
-                  {health.result.coverage?.expected_sources ?? "—"} · 資料產生 {time(health.result.generated_at)}
+                  {health.result.coverage?.expected_sources ?? "—"} · 資料產生{" "}
+                  {time(health.result.generated_at)}
                 </small>
               )}
             </Pending>
           </section>
           <section>
             <h2>最新報導</h2>
-            <Pending read={stories}>
-              {stories.data?.map((x) => (
-                <Row item={x} key={x.id} story />
-              ))}
-              {!stories.data?.length && <p>此範圍尚無聚合報導。</p>}
-            </Pending>
+            {stories.data?.map((x) => (
+              <Row item={x} key={x.id} story />
+            ))}
+            {stories.data?.length === 0 && <p>此範圍尚無聚合報導。</p>}
+            <More read={stories} label="更多報導" />
           </section>
         </div>
         <aside>
@@ -237,9 +361,12 @@ function RegionalHome() {
               {!events.data?.length && <p>此範圍尚無事件。</p>}
             </Pending>
           </section>
-          {!scope.country &&
-            !scope.domain &&
-            ["taiwan_us_focus", "us_focus", "taiwan_focus", "global"].includes(scope.presentation) && <Feed />}
+          {(p.feed ||
+            (!scope.country &&
+              !scope.domain &&
+              ["taiwan_us_focus", "us_focus", "taiwan_focus", "global"].includes(scope.presentation))) && (
+            <Feed />
+          )}
         </aside>
       </div>
       <Pending read={registry} />
@@ -247,9 +374,11 @@ function RegionalHome() {
         <summary>各領域快覽</summary>
         {expanded && (
           <div className="grid4">
-            {registry.data?.filter((x) => x.active !== false).map((x) => (
-              <Overview key={x.id} domain={x} />
-            ))}
+            {registry.data
+              ?.filter((x) => x.active !== false)
+              .map((x) => (
+                <Overview key={x.id} domain={x} />
+              ))}
           </div>
         )}
       </details>
@@ -329,7 +458,11 @@ function Finance() {
                 className="text"
                 onClick={() =>
                   go(
-                    { view: "stocks", market: selected[0], tab: op === "companyNews" ? "news" : "disclosures" },
+                    {
+                      view: "stocks",
+                      market: selected[0],
+                      tab: op === "companyNews" ? "news" : "disclosures",
+                    },
                     true,
                   )
                 }
@@ -345,41 +478,6 @@ function Finance() {
     </section>
   );
 }
-export function DomainPage() {
-  const registry = useRead<Domain[]>("domains"),
-    s = useScope();
-  const d = registry.data?.find((d) => d.active !== false && d.id === s.domain);
-  const read = useRead<Article[]>("events", d ? { ...s, limit: 18 } : null);
-  return (
-    <>
-      <Filters domainPage registry={registry.data} />
-      <Pending read={registry}>
-        {!d ? (
-          <p>請選擇有效領域。</p>
-        ) : (
-          <>
-            <div className="columns">
-              <section>
-                <h2>{d.label_zh_hant}觀察</h2>
-                <p>{d.description}</p>
-                <Health result={read.result} />
-                {read.data?.slice(0, 100).map((x, i) => (
-                  <Row key={x.id} item={x} lead={!i} />
-                ))}
-                {read.data?.length === 0 && <p>尚無符合條件的事件</p>}
-                <More read={read} capped={(read.data?.length || 0) >= 100} label="載入較早事件" />
-              </section>
-              <aside>
-                {d.id === "finance" && <Finance />}
-                <Sources domain={d.id} />
-              </aside>
-            </div>
-          </>
-        )}
-      </Pending>
-    </>
-  );
-}
 function EditionCoverage() {
   const read = useReadingEdition(useRoute().preview);
   const health = read.result && editionHealth(read.result);
@@ -392,18 +490,29 @@ function EditionCoverage() {
             精選 {read.data.highlights.length} 則，延伸閱讀 {read.data.more_reports?.length ?? 0} 則。
             經濟日曆 {read.data.calendar.releases.length} 筆（{status(read.data.calendar.status)}）。
           </p>
-          {!!health.rows.length && <>
-            <small>列出本期主文與相關報導的採集頻道。時間為上次成功採集的台北時間，文章發布時間請見各篇署名。</small>
-            <ul className={newsCss.channelList} aria-label="本期新聞來源">
-              {health.rows.map(({ id, name, row, ok }) => (
-                <li key={id} data-warn={!ok}>
-                  <span>{name}</span>
-                  <strong>{row && (row.status === "healthy" && !ok ? status(row.freshness_status) : status(row.status))}</strong>
-                  {row?.last_success_at ? <time dateTime={row.last_success_at}>{shortTime(row.last_success_at)}</time> : <span>未取得</span>}
-                </li>
-              ))}
-            </ul>
-          </>}
+          {!!health.rows.length && (
+            <>
+              <small>
+                列出本期主文與相關報導的採集頻道。時間為上次成功採集的台北時間，文章發布時間請見各篇署名。
+              </small>
+              <ul className={newsCss.channelList} aria-label="本期新聞來源">
+                {health.rows.map(({ id, name, row, ok }) => (
+                  <li key={id} data-warn={!ok}>
+                    <span>{name}</span>
+                    <strong>
+                      {row &&
+                        (row.status === "healthy" && !ok ? status(row.freshness_status) : status(row.status))}
+                    </strong>
+                    {row?.last_success_at ? (
+                      <time dateTime={row.last_success_at}>{shortTime(row.last_success_at)}</time>
+                    ) : (
+                      <span>未取得</span>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
         </>
       )}
     </Pending>
@@ -454,65 +563,35 @@ export function DataPanel() {
   );
 }
 export function Search() {
-  const { p, go } = useRoute(),
+  const { p } = useRoute(),
     q = p.query?.trim();
-  const input = useRef<HTMLInputElement>(null);
-  useEffect(() => {
-    input.current?.focus();
-  }, []);
   const search = useRead<{ events: Article[]; stories: Article[]; documents: Article[] }>(
     "search",
-    q ? { q, limit: 20 } : null,
+    q && q.length >= 2 ? { q, limit: 20 } : null,
   );
-  const companies = useRead<Company[]>("companies", q ? { q, limit: 8 } : null);
   return (
     <>
-      <form
-        className="tools"
-        onSubmit={(e) => {
-          e.preventDefault();
-          const query = input.current!.value.trim();
-          if (query.length >= 2) go({ query });
-        }}
-      >
-        <input
-          type="search"
-          ref={input}
-          key={q}
-          defaultValue={q}
-          placeholder="輸入至少兩個字"
-          minLength={2}
-          maxLength={200}
-          required
-          aria-label="搜尋關鍵字"
-        />
-        <button>查詢</button>
-      </form>
+      <Lookup global />
+      <small>市場只限公司目錄。全站事件、報導及文件至少輸入兩字，每組最多 20 筆。</small>
       {q && (
         <>
-          <h3>公司</h3>
-          <Pending read={companies}>
-            {companies.data?.map((c) => (
-              <div key={c.id}>
-                <CompanyLink item={c} />
-              </div>
-            ))}
-            {!companies.data?.length && <p>查無符合公司</p>}
-          </Pending>
-          <Pending read={search}>
-            <h3>事件 · {search.data?.events.length}</h3>
-            {search.data?.events.map((x) => (
-              <Row key={x.id} item={x} />
-            ))}
-            <h3>聚合報導 · {search.data?.stories.length}</h3>
-            {search.data?.stories.map((x) => (
-              <Row key={x.id} item={x} story />
-            ))}
-            <h3>來源文件 · {search.data?.documents.length}</h3>
-            {search.data?.documents.map((x) => (
-              <DocumentRow key={x.id} item={x} />
-            ))}
-          </Pending>
+          <Directory market={p.scopeMarket || ""} q={q} />
+          {q.length >= 2 && (
+            <Pending read={search}>
+              <h3>事件 · {search.data?.events.length}</h3>
+              {search.data?.events.map((x) => (
+                <Row key={x.id} item={x} />
+              ))}
+              <h3>聚合報導 · {search.data?.stories.length}</h3>
+              {search.data?.stories.map((x) => (
+                <Row key={x.id} item={x} story />
+              ))}
+              <h3>來源文件 · {search.data?.documents.length}</h3>
+              {search.data?.documents.map((x) => (
+                <DocumentRow key={x.id} item={x} />
+              ))}
+            </Pending>
+          )}
         </>
       )}
     </>
@@ -524,6 +603,19 @@ export function Detail() {
   const read = useRead<Article>(p.detail, { id: p.id });
   const x = read.data,
     g = x?.geography;
+  if (p.detail === "document")
+    return (
+      <Pending read={read}>
+        {x && (
+          <>
+            <DocumentRow item={x} />
+            <p>來源頻道　{x.source_name || x.source_id || x.source_attribution}</p>
+            <p>收錄　{time(x.observed_at)}</p>
+            <LinkOut url={x.canonical_url} />
+          </>
+        )}
+      </Pending>
+    );
   const docs = x?.evidence || x?.documents || [];
   const locations = (values?: { label?: string; country_code?: string }[]) =>
     values?.map((v) => v.label || v.country_code).join("、") || "未提供";
@@ -551,7 +643,8 @@ export function Detail() {
                 {status(x.event_severity)}
               </p>
               <p>
-                <Stamp title="事件" value={x.occurred_at} /> · <Stamp title="更新" value={x.last_updated_at} />
+                <Stamp title="事件" value={x.occurred_at} /> ·{" "}
+                <Stamp title="更新" value={x.last_updated_at} />
               </p>
               <p>
                 地理範圍 {x.location?.label || x.geo_scope || "未提供"} · 事件所在地{" "}

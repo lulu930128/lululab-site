@@ -93,6 +93,7 @@ export type Article = {
   };
   published_at?: string;
   observed_at?: string;
+  fetched_at?: string;
   authority_class?: string;
   source_attribution?: string;
   source_name?: string;

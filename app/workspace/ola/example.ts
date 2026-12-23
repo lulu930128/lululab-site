@@ -139,7 +139,7 @@ const companies: Company[] = markets.flatMap((exchange, n) =>
   })),
 );
 const doc = (x: Article, i: number) => ({
-  id: "doc-" + i,
+  id: "doc-" + i+"-"+x.id,
   title: x.title,
   summary: x.summary,
   published_at: at(i),
@@ -254,6 +254,18 @@ export function example(name: string, a: Args): Envelope<unknown> {
       const found = articles.filter((x) => includes(x.title) || includes(x.summary));
       return wrap({ events: found, stories: found.map(story), documents: found.map(doc) });
     }
+    case "document": {
+      const [kind,companyId,position]=String(a.id).split(":");
+      const security=companies.find(c=>c.id===companyId)?.securities?.[0];
+      if(security&&["companyNews","stockNews","disclosures"].includes(kind)){
+        const result=example(kind,{exchange:security.exchange,symbol:security.ticker,limit:24});
+        const row=(result.data as Article[])[Number(position)];
+        if(row?.id===a.id)return wrap(row);
+      }
+      const match=articles.find(x=>String(a.id).endsWith("-"+x.id));
+      if(match)return wrap(doc(match,Number(String(a.id).split("-")[1])));
+      throw Error("OLA_MISSING");
+    }
     case "documents":
       return page(
         rows.map((x, i) => ({
@@ -297,6 +309,7 @@ export function example(name: string, a: Args): Envelope<unknown> {
             entity || companies.filter((c) => (a.markets as string[]).includes(c.securities![0].exchange))[i % 4];
           return {
             ...doc(rows[i % rows.length], i),
+            id:name+":"+company.id+":"+i,
             title:
               company.canonical_name +
               " · " +

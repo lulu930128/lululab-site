@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useState } from "react";
 import type { FeatureCollection, Polygon, MultiPolygon } from "geojson";
-import { domains, periods, type Article } from "./contracts";
-import { Tabs, Health, Options, label, status, time } from "./common";
-import { useRead, useRoute, Pending } from "./client";
+import { domains, type Args, type Article } from "./contracts";
+import { Row, Health, label, status, time } from "./common";
+import { useRead, useRoute, Pending, More } from "./client";
 
 const colours = { politics: "#6c9fbc", technology: "#928bba", finance: "#6da48b", hazards: "#dcad5e" };
 function coordinates(r: Article) {
@@ -44,6 +44,7 @@ function shape(g: Polygon | MultiPolygon) {
     .join(" ");
 }
 function World({ rows }: { rows: Article[] }) {
+  const { go, p } = useRoute();
   const [zoom, expand] = useState(false);
   const [land, draw] = useState<{ code: string; name: string; path: string }[]>();
   const [error, fail] = useState(false);
@@ -78,6 +79,7 @@ function World({ rows }: { rows: Article[] }) {
     return xy ? [{ r, i, xy }] : [];
   });
   function jump(i: number) {
+    go({ selected: rows[i].id });
     const el = document.getElementById("ola-record-" + i);
     el?.focus({ preventScroll: true });
     el?.scrollIntoView({ block: "nearest" });
@@ -97,7 +99,14 @@ function World({ rows }: { rows: Article[] }) {
             {land.map((f, i) => {
               const found = countries.get(f.code) || [];
               return (
-                <path key={i} d={f.path} fillRule="evenodd" stroke="#fff" strokeWidth=".6" fill={shade(found)}>
+                <path
+                  key={i}
+                  d={f.path}
+                  fillRule="evenodd"
+                  stroke="#fff"
+                  strokeWidth=".6"
+                  fill={shade(found)}
+                >
                   <title>
                     {f.name} · {found.length} 則
                   </title>
@@ -125,11 +134,13 @@ function World({ rows }: { rows: Article[] }) {
                   r={r.event_severity === "critical" ? 8 : r.event_severity === "high" ? 6 : 4.5}
                   stroke="white"
                   strokeWidth="2"
-                  fill="#214e44"
+                  fill={p.selected === r.id ? "#ca6928" : "#214e44"}
                   style={{ pointerEvents: "all" }}
                 />
                 {n < 8 &&
-                  !points.slice(0, n).some((p) => Math.abs(p.xy[0] - x) < 240 && Math.abs(p.xy[1] - y) < 32) && (
+                  !points
+                    .slice(0, n)
+                    .some((p) => Math.abs(p.xy[0] - x) < 240 && Math.abs(p.xy[1] - y) < 32) && (
                     <text x={x > 850 ? x - 11 : x + 11} textAnchor={x > 850 ? "end" : "start"} y={y - 9}>
                       {r.title?.slice(0, 11)}…
                     </text>
@@ -153,21 +164,47 @@ function World({ rows }: { rows: Article[] }) {
     </>
   );
 }
-function Results({ range, domain }: { range: string; domain?: string }) {
-  const { go } = useRoute();
-  const [from] = useState(() => {
-    const h = periods[range as keyof typeof periods];
-    return h ? new Date(Date.now() - h * 3600000).toISOString() : undefined;
-  });
-  const read = useRead<Article[]>("events", { domain, from, limit: 200 });
+export default function MapPage({
+  args,
+  title,
+  description,
+}: {
+  args: Args;
+  title?: string;
+  description?: string;
+}) {
+  const { go, p } = useRoute();
+  const map = p.view === "map";
+  const read = useRead<Article[]>("events", { ...args, limit: 18 }, map ? 200 : 18);
   const rows = read.data?.slice(0, 1000) || [];
   const more = read.more;
+  const index = rows.findIndex((row) => row.id === p.selected);
   useEffect(() => {
-    if (more && !read.loading && !read.error && !read.stopped && rows.length < 1000) {
+    if (index < 0 || !p.selected) return;
+    const selected = document.querySelector<HTMLElement>(".scroll [data-selected=true]");
+    if (!map) selected?.scrollIntoView({ block: "nearest" });
+  }, [index, map, p.selected]);
+  useEffect(() => {
+    if (map && more && !read.loading && !read.error && !read.stopped && rows.length < 1000) {
       const t = setTimeout(more, 60);
       return () => clearTimeout(t);
     }
-  }, [more, read.loading, read.error, read.stopped, rows.length]);
+  }, [map, more, read.loading, read.error, read.stopped, rows.length]);
+  if (!map)
+    return (
+      <section>
+        <h2>{title ? title + "觀察" : "事件清單"}</h2>
+        <p>{description}</p>
+        <Health result={read.result} />
+        {rows.map((x, i) => (
+          <div key={x.id} data-selected={x.id === p.selected} onClickCapture={() => go({ selected: x.id })}>
+            <Row item={x} lead={!i} />
+          </div>
+        ))}
+        {!rows.length && read.result && <p>尚無符合條件的事件</p>}
+        <More read={read} capped={rows.length >= 1000} label="載入較早事件" />
+      </section>
+    );
   return (
     <div className="columns map">
       <section>
@@ -190,8 +227,13 @@ function Results({ range, domain }: { range: string; domain?: string }) {
             <button
               key={r.id}
               className="signal"
+              data-selected={r.id === p.selected}
+              data-anchor={r.id}
               id={"ola-record-" + i}
-              onClick={() => go({ detail: "event", id: r.id })}
+              onClick={() => {
+                go({ selected: r.id });
+                go({ detail: "event", id: r.id });
+              }}
             >
               <small>
                 {label(domains, r.primary_domain)} · {status(r.event_severity)} · {r.location?.label}{" "}
@@ -207,28 +249,5 @@ function Results({ range, domain }: { range: string; domain?: string }) {
         </section>
       </aside>
     </div>
-  );
-}
-export default function MapPage() {
-  const { p, go } = useRoute(),
-    range = Object.hasOwn(periods, p.range) ? p.range : "live";
-  return (
-    <>
-      <div className="filters">
-        <Tabs
-          title="地圖時間窗"
-          value={range}
-          items={{ live: "最新 6 小時", "24h": "24 小時", "7d": "7 天", "30d": "30 天", all: "全部" }}
-          onChange={(range) => go({ range })}
-        />
-        <Options
-          title="領域"
-          items={{ "": "全部", ...domains }}
-          value={p.domain || ""}
-          onChange={(domain) => go({ domain })}
-        />
-      </div>
-      <Results key={range + p.domain} range={range} domain={p.domain} />
-    </>
   );
 }
