@@ -22,8 +22,8 @@ export default function ExperienceCard({ item, type, onClick }: CardProps) {
         </div>
         <div className="flex flex-1 flex-col justify-between p-8 sm:p-10">
           <div>
-            <p className="font-mono text-[12px] font-bold uppercase tracking-widest text-neutral-400">{item.date}</p>
-            <h3 className="mt-2 text-2xl font-bold text-neutral-900">{item.title}</h3>
+            <p className="font-mono text-[12px] font-normal uppercase tracking-normal text-neutral-400">{item.date}</p>
+            <h3 className="mt-2 text-2xl font-medium text-neutral-900">{item.title}</h3>
             <p className="mt-4 text-sm leading-relaxed text-neutral-500 font-medium line-clamp-3">{item.description}</p>
 
             {/* 統一風格後的旅遊標籤 */}
@@ -62,7 +62,7 @@ export default function ExperienceCard({ item, type, onClick }: CardProps) {
         </div>
 
         {/* 遊戲標題緊跟在下方 */}
-        <h3 className="mt-2 text-xl font-bold text-neutral-900 line-clamp-1 group-hover:text-[var(--jade)] transition-colors">
+        <h3 className="mt-2 text-xl font-medium text-neutral-900 line-clamp-1 group-hover:text-[var(--jade)] transition-colors">
           {item.title}
         </h3>
       </div>

@@ -64,7 +64,7 @@ export default function WineAtlasPage() {
       <section className="mx-auto max-w-7xl">
         <div className="mb-12 grid gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:items-end">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.34em] text-rose-800">
+            <p className="text-xs font-medium uppercase tracking-[0.34em] text-rose-800">
               Lifestyle Collection / Cellar
             </p>
             <h1 className="reading-title mt-3">
@@ -76,10 +76,10 @@ export default function WineAtlasPage() {
           </div>
 
           <div className="surface-paper p-6">
-            <p className="text-xs font-semibold uppercase tracking-[0.24em] text-neutral-600">
+            <p className="text-xs font-medium uppercase tracking-[0.24em] text-neutral-600">
               Updated
             </p>
-            <p className="mt-3 text-2xl font-black">{data.meta.updatedAt}</p>
+            <p className="mt-3 text-2xl font-medium">{data.meta.updatedAt}</p>
             <p className="mt-2 text-sm leading-6 text-neutral-500">
               {data.meta.description}
             </p>
@@ -95,7 +95,7 @@ export default function WineAtlasPage() {
           <section className="mt-12">
             <div className="mb-6 flex flex-col gap-2 md:flex-row md:items-end md:justify-between">
               <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.3em] text-rose-800">
+                <p className="text-xs font-medium uppercase tracking-[0.3em] text-rose-800">
                   Recommend
                 </p>
                 <h2 className="mt-3 section-title">推薦酒款</h2>
@@ -123,7 +123,7 @@ export default function WineAtlasPage() {
 
         <section className="mt-12">
           <div className="mb-6">
-            <p className="text-xs font-semibold uppercase tracking-[0.3em] text-rose-800">
+            <p className="text-xs font-medium uppercase tracking-[0.3em] text-rose-800">
               Recent Tasting
             </p>
             <h2 className="mt-3 section-title">最近開瓶</h2>
@@ -145,11 +145,11 @@ export default function WineAtlasPage() {
         </section>
 
         {/* <section className="mt-16 rounded-[34px] border border-white/70 bg-white/65 p-8 shadow-[0_20px_70px_rgba(35,20,30,0.06)] backdrop-blur-md">
-          <p className="text-xs font-semibold uppercase tracking-[0.32em] text-rose-800">
+          <p className="text-xs font-medium uppercase tracking-[0.32em] text-rose-800">
             Project Note
           </p>
 
-          <h2 className="mt-3 text-2xl font-black text-neutral-950">
+          <h2 className="mt-3 text-2xl font-medium text-neutral-950">
             Local-first Wine Data System
           </h2>
 

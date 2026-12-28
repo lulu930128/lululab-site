@@ -7,7 +7,7 @@
 .ow::backdrop { background:rgba(26,54,50,.34); backdrop-filter:blur(4px) }
 .ow :is(button,select,textarea,input):focus-visible { outline:2px solid var(--jade); outline-offset:-2px }
 .ow :is(h3,p,button,small,b) { overflow-wrap:anywhere }
-.ow :is(h2,h3) { font:600 21px/1.4 var(--display); letter-spacing:.02em }
+.ow :is(h2,h3) { font:500 21px/1.4 var(--display); letter-spacing:.02em }
 .ow-bar,.ow-actions,.ow-page,.ow-rows article,.ow-check { display:flex; align-items:center; gap:6px }
 .ow-bar { padding:14px 20px; border-bottom:1px solid var(--line); background:linear-gradient(105deg,#e5f1eb,#fafbf7 84%) }
 .ow-bar div,.ow-page small,.ow-head h3 { flex:1; min-width:0 }
@@ -21,7 +21,7 @@
 .ow-tree button { display:block; width:100%; text-align:left; margin-bottom:4px; padding:9px }
 .ow-tree span { color:#70978a }
 .ow-tree small { display:inline; margin-left:6px }
-.ow-new { color:var(--jade); font-weight:600 }
+.ow-new { color:var(--jade); font-weight:500 }
 .ow-actions { flex-wrap:wrap; gap:4px }
 .ow-head { padding:14px 18px; border-bottom:1px solid var(--line); max-height:44%; overflow:auto }
 .ow-head p { color:var(--muted); margin:4px 0 }

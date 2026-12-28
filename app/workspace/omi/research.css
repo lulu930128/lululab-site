@@ -14,7 +14,7 @@
 .om-match { border-bottom:1px solid var(--line); padding-bottom:7px }
 .om-match[data-selected=true] { box-shadow:inset 3px 0 var(--jade) }
 .om-match button { display:grid; grid-template-columns:1.2fr 1fr .7fr; gap:6px; align-items:center; width:100%; text-align:left }
-.om-match button>span:last-child { text-align:right; font-weight:600 }
+.om-match button>span:last-child { text-align:right; font-weight:500 }
 .om-match details { padding-inline:10px }
 .om-match summary { font-size:12px }
 .om-scale { display:flex; justify-content:space-between; color:var(--muted); font-size:12px }

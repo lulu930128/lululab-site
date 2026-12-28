@@ -93,7 +93,7 @@
   border: 1px solid transparent;
   background: transparent;
   color: var(--muted);
-  font-weight: 550;
+  font-weight: 500;
 }
 .atlas :global(.tabs) button:hover {
   color: var(--jade);
@@ -154,12 +154,12 @@
   margin: 0;
 }
 .atlas h2 {
-  font: 600 21px/1.45 var(--display);
+  font: 500 21px/1.45 var(--display);
   margin-bottom: 12px;
 }
 .atlas h3 {
   font-size: 16px;
-  font-weight: 650;
+  font-weight: 500;
   line-height: 1.6;
   margin: 6px 0;
 }
@@ -206,7 +206,7 @@
 .atlas :global(.text),
 .atlas a {
   color: var(--blue);
-  font-weight: 550;
+  font-weight: 500;
 }
 .atlas :global(.text),
 .atlas h3 button,
@@ -231,7 +231,7 @@
 }
 .atlas :global(.lead) h3,
 .atlas dialog h2 {
-  font: 650 clamp(23px, 2vw, 34px)/1.5 var(--display);
+  font: 500 clamp(23px, 2vw, 34px)/1.5 var(--display);
   text-wrap: pretty;
   margin: 8px 0 12px;
 }
@@ -270,7 +270,7 @@
   border-left: 1px solid #c4d8cf;
   margin-left: 4px;
   width: calc(100% - 4px);
-  font-weight: 550;
+  font-weight: 500;
 }
 .atlas :global(.signal)::before {
   content: "";
@@ -389,7 +389,7 @@
   margin-top: 6px;
 }
 .atlas :global(.ocean) svg text {
-  font: 600 17px var(--font-geist-sans);
+  font: 500 17px var(--font-geist-sans);
   fill: var(--ink);
   paint-order: stroke;
   stroke: white;
@@ -515,7 +515,7 @@
   background: transparent;
   border-radius: 0;
   box-shadow: 0 3px var(--jade);
-  font-weight: 750;
+  font-weight: 500;
 }
 .atlas :global(.finder) {
   text-align: left;
@@ -607,7 +607,7 @@
 .atlas :global(.nextRelease) b {
   display: block;
   color: var(--jade);
-  font: 600 24px/1.6 var(--display);
+  font: 500 24px/1.6 var(--display);
 }
 .atlas :global(.nextRelease) {
   text-align: left;

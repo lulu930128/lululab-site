@@ -43,6 +43,10 @@ https://github.com/adobe-fonts/source-han-sans
 Copyright © 2014, 2015 Adobe Systems Incorporated (http://www.adobe.com/), with Reserved Font Name 'Source'.
 Source is a trademark of Adobe Systems Incorporated in the United States and/or other countries.
 
+Lulu Price — Inter UI 3.0 Semi Bold, 600 (numeric subset)
+https://github.com/rsms/inter/releases/tag/v3.0
+Copyright 2018 The Inter UI project authors
+
 SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
 -----------------------------------------------------------
 

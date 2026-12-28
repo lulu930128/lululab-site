@@ -135,7 +135,7 @@
   color: #556c7d;
   font-variant-numeric: tabular-nums;
 }
-.edition .reading button[aria-pressed="true"] { color: #174b6c; font-weight: 650; }
+.edition .reading button[aria-pressed="true"] { color: #174b6c; font-weight: 500; }
 .reading button::after {
   content: "";
   position: absolute;
@@ -194,7 +194,7 @@
 .edition .thumb figcaption { font-size: 11px; padding: 1px 5px; }
 .copy { grid-area: 1 / 1; min-width: 0; }
 .kicker {
-  font-weight: 650;
+  font-weight: 500;
   color: var(--section-ink);
   font-size: 14px;
   letter-spacing: .065em;
@@ -202,7 +202,7 @@
 .kicker span { width: 25px; height: 1px; background: currentColor; }
 .edition .copy h2 {
   color: #162f43;
-  font: 650 clamp(25px, 2.3cqi, 36px)/1.39 var(--display);
+  font: 500 clamp(25px, 2.3cqi, 36px)/1.39 var(--display);
   letter-spacing: .01em;
   margin: 12px 0;
 }
@@ -217,7 +217,7 @@
 .edition .copy .intro { font-size: clamp(15px, 1.05cqi, 17px); margin-top: 14px; }
 .intro > span {
   font-size: 12px;
-  font-weight: 600;
+  font-weight: 500;
   color: var(--section-ink);
   margin-right: 8px;
   border-bottom: 1px solid currentColor;
@@ -230,7 +230,7 @@
   border-color: #254c6f;
   border-radius: 7px;
   color: white;
-  font-weight: 600;
+  font-weight: 500;
   min-height: 40px;
   padding: 7px 16px;
   margin-top: 16px;
@@ -253,7 +253,7 @@
   color: var(--section-ink);
   gap: 6px;
   margin: 0 0 5px;
-  font-weight: 650;
+  font-weight: 500;
 }
 .edition .featuredRow h3 {
   margin: 0 0 5px;
@@ -345,7 +345,7 @@
   gap: 5px 16px;
   padding-block: 10px;
   color: var(--ink);
-  font-weight: 600;
+  font-weight: 500;
   font-size: 15px;
   line-height: 1.5;
 }
@@ -361,7 +361,7 @@
 .edition .release strong {
   font-size: clamp(18px, 1.45cqi, 23px);
   color: #1e645c;
-  font-weight: 650;
+  font-weight: 500;
   flex: none;
 }
 .edition .release time { font-size: 14px; color: var(--blue); white-space: nowrap; }
@@ -376,14 +376,14 @@
   padding-block: 13px 0;
   color: var(--section-ink);
   font-size: 14px;
-  font-weight: 600;
+  font-weight: 500;
   cursor: pointer;
 }
 .edition .more > summary:hover { text-decoration: underline; text-underline-offset: 3px; }
 .edition .more[open] > summary { padding-block-end: 10px; }
 .edition .entry h3 {
   font-size: clamp(16px, 1.1cqi, 18px);
-  font-weight: 600;
+  font-weight: 500;
   margin: 0 0 7px;
   line-height: 1.6;
 }

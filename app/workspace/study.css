@@ -23,7 +23,7 @@
 }
 .study-evidence:hover { background: var(--wash); }
 .study-evidence small { display: block; margin-top: 3px; }
-.study-evidence b { flex: none; color: var(--jade); font-weight: 600; }
+.study-evidence b { flex: none; color: var(--jade); font-weight: 500; }
 .study-counts {
   display: grid; grid-template-columns: repeat(auto-fit, minmax(115px, 1fr));
   margin: 12px auto; font-variant-numeric: tabular-nums;
@@ -32,10 +32,10 @@
 }
 .study-counts div { padding: 10px 14px; }
 .study-counts dt, .study-question dt { color: var(--muted); font-size: 13px; }
-.study-counts dd { font: 600 23px/1.5 var(--display); color: var(--jade); }
+.study-counts dd { font: 500 23px/1.5 var(--display); color: var(--jade); }
 .study-question { margin-top: 18px; border-top: 1px solid var(--line); padding-top: 14px; }
-.study-question summary { color: var(--jade); font-weight: 600; }
-.study-prompt { font: 600 20px/1.7 var(--display); margin: 12px 0; }
+.study-question summary { color: var(--jade); font-weight: 500; }
+.study-prompt { font: 500 20px/1.7 var(--display); margin: 12px 0; }
 .study-question dl {
   display: grid; grid-template-columns: 4.5em 1fr; gap: 8px;
   padding: 16px; margin: 12px 0; border-left: 3px solid #aac5b7; background: #f4f8f6;

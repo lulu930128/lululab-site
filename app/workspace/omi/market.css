@@ -16,7 +16,7 @@
 .omi .surface-porcelain { border-radius:9px; border:1px solid #cfdcd6; min-width:0; box-shadow:var(--edge) }
 .omi small, .om-source, .omi footer { color:var(--muted); font-size:12px }
 .omi small { display:block }
-.omi strong, .omi summary { color:#825021; font-weight:550 }
+.omi strong, .omi summary { color:#825021; font-weight:500 }
 .omi[data-preview=false] strong { color:var(--jade) }
 .omi summary { cursor:pointer }
 .omi .rise, .omi [role=alert], .omi .om-warn { color:var(--red) }
@@ -24,13 +24,13 @@
 .omi button, .omi input, .omi select { padding:5px 10px; min-height:32px; border:1px solid transparent; border-radius:6px; transition:background .2s }
 .omi button:hover { background:#e9f2ee }
 .omi button:disabled { opacity:.6 }
-.omi button[aria-pressed=true] { background:#dfeee7; color:#14543e; border-color:#bfdbce; font-weight:600 }
+.omi button[aria-pressed=true] { background:#dfeee7; color:#14543e; border-color:#bfdbce; font-weight:500 }
 .omi input, .omi select { border-color:var(--line); width:100%; background:white }
 .omi a:hover { text-decoration:underline }
 .om-tape { display:grid; grid-template-columns:.65fr repeat(4,minmax(0,1fr)); padding:10px 0; background:linear-gradient(110deg,#f3f8f6,white 51%,#fafaf6) }
 .om-tape>div { padding:0 clamp(10px,1.1vw,22px); border-left:1px solid var(--line) }
 .om-tape .om-day { border:none }
-.om-tape b { font-size:15px; font-weight:600 }
+.om-tape b { font-size:15px; font-weight:500 }
 .om-day b { font-family:var(--display); font-size:18px }
 .om-tape small, .om-items small { font-size:11.5px }
 .om-notes { font-size:12px; max-width:100%; text-align:left }
@@ -50,18 +50,18 @@
 .om-fields { display:grid; gap:7px; padding:0 4px 6px; grid-template-columns:100% }
 .om-items { overflow:auto; height:0; flex:1; overscroll-behavior:contain }
 .om-items button { width:100%; display:flex; flex-wrap:wrap; gap:2px; padding:9px 6px; align-items:center; justify-content:space-between; text-align:left; border-bottom-color:#e3ebe7 }
-.om-items button>span:first-child { font-weight:600 }
+.om-items button>span:first-child { font-weight:500 }
 .om-items button>span small { display:inline }
 .om-items button>small { min-width:0; flex-basis:100%; font-weight:400 }
 .om-items em { display:block; text-overflow:ellipsis; overflow:hidden; white-space:nowrap; color:#85501a; font-style:normal }
 .om-center { grid-area:center; padding:12px 14px 8px; display:flex; flex-direction:column; gap:6px }
 .om-center header { gap:10px; font-size:16px }
 .om-center h2 small { display:inline-block; font:14px var(--font-geist-sans) }
-.om-center header b { font:600 25px/1.4 var(--font-geist-sans); letter-spacing:-.02em }
+.om-center header b { font:500 25px/1.4 var(--font-geist-sans); letter-spacing:-.02em }
 .om-center header button { margin-left:auto; font-size:13px }
 .om-period { border-block:1px solid #dee7e2; padding:5px 0 }
 .om-controls { gap:3px }
-.om-period button { font-weight:550 }
+.om-period button { font-weight:500 }
 .om-period button:last-of-type { margin-left:auto }
 .om-legend { min-height:40px; gap:2px 12px; font-size:12px; color:#40544e }
 .om-canvas { position:relative; flex:1; min-width:0; min-height:290px; isolation:isolate; overflow:hidden }
@@ -73,7 +73,7 @@
 .om-detail>.om-controls { background:#f0f4f2; border-radius:7px; margin-bottom:12px; padding:3px }
 .om-detail>.om-controls button { flex:1 }
 .om-stats { display:grid; grid-template-columns:1fr 1fr; gap:10px; padding:5px 0 14px; border-bottom:1px solid var(--line) }
-.om-stats b { font-size:16px; font-weight:550 }
+.om-stats b { font-size:16px; font-weight:500 }
 .om-detail table { table-layout:fixed; width:100%; margin:8px 0; text-align:right }
 .om-detail :is(td,th) { position:relative; padding:6px 3px; font-size:13px }
 .om-detail th { background:#f5f7f5; font-size:12px; font-weight:500 }

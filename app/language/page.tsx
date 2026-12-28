@@ -33,7 +33,7 @@ export default function LanguagePage() {
             {section.notes.map(note => (
               <article className="surface-porcelain p-6" key={note.id}>
                 <p className="platform-kicker">{note.tags.join(" · ")}</p>
-                <h3 className="my-3 text-xl font-semibold">{note.title}</h3>
+                <h3 className="my-3 text-xl font-medium">{note.title}</h3>
                 <p className="reading-copy">{note.desc}</p>
               </article>
             ))}

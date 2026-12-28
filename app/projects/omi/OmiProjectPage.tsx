@@ -45,11 +45,11 @@ function SectionHeading({
 }) {
   return (
     <div className="grid gap-5 border-t border-[#cbd5dc] pt-6 md:grid-cols-[120px_minmax(0,1fr)] md:gap-8">
-      <div className="font-mono text-[11px] font-semibold tracking-[0.18em] text-[#d94a48]">
+      <div className="font-mono text-[11px] font-normal tracking-normal text-[#d94a48]">
         {index} / {eyebrow}
       </div>
       <div className="max-w-3xl">
-        <h2 className="text-3xl font-semibold tracking-[-0.035em] text-[#101828] sm:text-4xl">
+        <h2 className="text-3xl font-medium tracking-[.03em] text-[#101828] sm:text-4xl">
           {title}
         </h2>
         <p className="mt-4 max-w-2xl text-[15px] leading-7 text-[#5d6b7b] sm:text-base">
@@ -94,7 +94,7 @@ function ScreenshotFrame({
   return (
     <div className="overflow-hidden rounded-sm border border-[#bfcbd2] bg-white shadow-[0_24px_70px_rgba(16,24,40,0.09)]">
       <div className="flex h-8 items-center justify-between border-b border-[#e8e5f0] bg-[#f5f3f9] px-3">
-        <span className="font-mono text-[11px] font-semibold tracking-[0.16em] text-[#687788]">
+        <span className="font-mono text-[11px] font-normal tracking-normal text-[#687788]">
           OMI / PRODUCT EVIDENCE
         </span>
         <span className="flex gap-1" aria-hidden="true">
@@ -114,7 +114,7 @@ export default function OmiProjectPage() {
       {researchImageNote && <p className="platform-frame">{researchImageNote}</p>}
       <a
         href="#project-content"
-        className="fixed left-4 top-4 z-50 -translate-y-24 bg-[#101828] px-4 py-2 text-sm font-semibold text-white transition-transform focus:translate-y-0 focus:outline-none focus:ring-2 focus:ring-[#d94a48]"
+        className="fixed left-4 top-4 z-50 -translate-y-24 bg-[#101828] px-4 py-2 text-sm font-medium text-white transition-transform focus:translate-y-0 focus:outline-none focus:ring-2 focus:ring-[#d94a48]"
       >
         跳至專案內容
       </a>
@@ -123,12 +123,12 @@ export default function OmiProjectPage() {
         <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-4 px-5 py-4 sm:px-8 lg:px-12">
           <Link
             href="/projects"
-            className="inline-flex items-center gap-2 text-sm font-semibold text-[#344054] transition-colors hover:text-[#d94a48] focus:outline-none focus:ring-2 focus:ring-[#d94a48] focus:ring-offset-4"
+            className="inline-flex items-center gap-2 text-sm font-medium text-[#344054] transition-colors hover:text-[#d94a48] focus:outline-none focus:ring-2 focus:ring-[#d94a48] focus:ring-offset-4"
           >
             <ArrowLeftIcon />
             Projects
           </Link>
-          <div className="hidden items-center gap-3 font-mono text-[10px] font-semibold tracking-[0.16em] text-[#687788] sm:flex">
+          <div className="hidden items-center gap-3 font-mono text-[10px] font-normal tracking-normal text-[#687788] sm:flex">
             <span>CASE FILE / 04</span>
             <span className="h-3 w-px bg-[#cbd5dc]" />
             <span>OMI 4.0</span>
@@ -137,7 +137,7 @@ export default function OmiProjectPage() {
             href={repositoryUrl}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-2 border border-[#cbd5dc] bg-white px-3 py-2 font-mono text-[10px] font-semibold tracking-[0.12em] text-[#344054] transition-colors hover:border-[#101828] hover:bg-[#101828] hover:text-white focus:outline-none focus:ring-2 focus:ring-[#d94a48] focus:ring-offset-4"
+            className="inline-flex items-center gap-2 border border-[#cbd5dc] bg-white px-3 py-2 font-mono text-[10px] font-normal tracking-normal text-[#344054] transition-colors hover:border-[#101828] hover:bg-[#101828] hover:text-white focus:outline-none focus:ring-2 focus:ring-[#d94a48] focus:ring-offset-4"
           >
             Repository
             <ArrowUpRightIcon />
@@ -151,22 +151,22 @@ export default function OmiProjectPage() {
         >
           <div className="grid gap-10 lg:grid-cols-[minmax(0,1.08fr)_minmax(360px,0.92fr)] lg:items-end lg:gap-16">
             <div>
-              <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-[#d94a48]">
+              <p className="font-mono text-[10px] font-normal uppercase tracking-normal text-[#d94a48]">
                 OMI 4.0 / 歷史版本展示
               </p>
-              <h1 className="mt-6 max-w-4xl text-[clamp(2.5rem,6.5vw,6.6rem)] font-semibold leading-[0.94] tracking-[-0.055em] text-[#101828]">
+              <h1 className="mt-6 max-w-4xl text-[clamp(2.5rem,6.5vw,6.6rem)] font-medium leading-[1.15] tracking-[.03em] text-[#101828]">
                 Open Market Intelligence
               </h1>
             </div>
 
             <div className="pb-1 lg:pb-2">
-              <p className="text-2xl font-semibold tracking-[-0.025em] text-[#101828] sm:text-3xl">
+              <p className="text-2xl font-medium tracking-[.03em] text-[#101828] sm:text-3xl">
                 Evidence before opinion.
               </p>
               <p className="mt-5 max-w-2xl text-base leading-7 text-[#4b5868] sm:text-lg sm:leading-8">
                 OMI 是以台股為核心的市場情報與決策研究工作台。它把行情、技術結構、籌碼、基本面、跨市場與資料品質，整理成可檢查、可反駁、可追蹤的研究依據。
               </p>
-              <div className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-2 font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-[#687788]">
+              <div className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-2 font-mono text-[11px] font-normal uppercase tracking-normal text-[#687788]">
                 {["Local-first", "Taiwan-first", "Evidence-first"].map((item, index) => (
                   <span key={item} className="inline-flex items-center gap-3">
                     {index > 0 && <span aria-hidden="true" className="h-1 w-1 rounded-full bg-[#c4bdcf]" />}
@@ -184,7 +184,7 @@ export default function OmiProjectPage() {
               eager
               quiet
             />
-            <div className="mt-3 flex flex-col justify-between gap-2 font-mono text-[11px] uppercase tracking-[0.13em] text-[#687788] sm:flex-row">
+            <div className="mt-3 flex flex-col justify-between gap-2 font-mono text-[11px] uppercase tracking-normal text-[#687788] sm:flex-row">
               <span>Fig. 01 — Market dashboard + Research Radar</span>
               <span>Product evidence / OMI 4.0 snapshot</span>
             </div>
@@ -192,7 +192,7 @@ export default function OmiProjectPage() {
 
           <div className="mt-9 grid border-y border-[#ded9e8] lg:grid-cols-[1.2fr_repeat(3,minmax(0,0.8fr))]">
             <div className="py-6 lg:pr-8">
-              <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.15em] text-[#d94a48]">
+              <p className="font-mono text-[11px] font-normal uppercase tracking-normal text-[#d94a48]">
                 Research contract
               </p>
               <p className="mt-2 max-w-sm text-sm leading-6 text-[#4b5868]">
@@ -205,8 +205,8 @@ export default function OmiProjectPage() {
               ["System boundary", "研究與檢核，不執行下單"],
             ].map(([label, value]) => (
               <div key={label} className="border-t border-[#ded9e8] py-6 lg:border-l lg:border-t-0 lg:px-6">
-                <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.13em] text-[#7b8794]">{label}</p>
-                <p className="mt-2 text-sm font-semibold leading-6 text-[#101828]">{value}</p>
+                <p className="font-mono text-[11px] font-normal uppercase tracking-normal text-[#7b8794]">{label}</p>
+                <p className="mt-2 text-sm font-medium leading-6 text-[#101828]">{value}</p>
               </div>
             ))}
           </div>
@@ -224,7 +224,7 @@ export default function OmiProjectPage() {
                 <a
                   key={link.id}
                   href={`#${link.id}`}
-                  className="border-r border-[#d9e1e6] px-4 py-3 font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-[#687788] transition-colors hover:bg-white hover:text-[#d94a48] focus:outline-none focus:ring-2 focus:ring-inset focus:ring-[#d94a48] lg:border-b lg:border-r-0 lg:px-5 lg:py-4"
+                  className="border-r border-[#d9e1e6] px-4 py-3 font-mono text-[11px] font-normal uppercase tracking-normal text-[#687788] transition-colors hover:bg-white hover:text-[#d94a48] focus:outline-none focus:ring-2 focus:ring-inset focus:ring-[#d94a48] lg:border-b lg:border-r-0 lg:px-5 lg:py-4"
                 >
                   {link.label}
                 </a>
@@ -245,10 +245,10 @@ export default function OmiProjectPage() {
               {researchQuestions.map((question) => (
                 <article key={question.index} className="border-b border-r border-[#cbd5dc] bg-white p-6 sm:p-8">
                   <div className="flex items-start justify-between gap-5">
-                    <span className="font-mono text-[11px] font-semibold text-[#d94a48]">Q{question.index}</span>
+                    <span className="font-mono text-[11px] font-normal text-[#d94a48]">Q{question.index}</span>
                     <span aria-hidden="true" className="mt-1 h-2 w-2 bg-[#101828]" />
                   </div>
-                  <h3 className="mt-10 text-xl font-semibold tracking-[-0.025em] text-[#101828]">
+                  <h3 className="mt-10 text-xl font-medium tracking-[.03em] text-[#101828]">
                     {question.title}
                   </h3>
                   <p className="mt-3 text-sm leading-6 text-[#5d6b7b]">{question.description}</p>
@@ -258,12 +258,12 @@ export default function OmiProjectPage() {
             <div className="mt-8 grid border border-[#cbd5dc] bg-[#101828] text-white sm:grid-cols-2 xl:grid-cols-4">
               {releaseFacts.map((fact) => (
                 <div key={fact.label} className="border-b border-white/15 p-5 last:border-b-0 sm:border-r sm:[&:nth-child(2)]:border-r-0 sm:[&:nth-child(3)]:border-b-0 xl:border-b-0 xl:[&:nth-child(2)]:border-r xl:[&:last-child]:border-r-0">
-                  <p className="font-mono text-[11px] uppercase tracking-[0.15em] text-white/55">{fact.label}</p>
-                  <p className="mt-2 font-mono text-sm font-semibold text-white">{fact.value}</p>
+                  <p className="font-mono text-[11px] uppercase tracking-normal text-white/55">{fact.label}</p>
+                  <p className="mt-2 font-mono text-sm font-normal text-white">{fact.value}</p>
                 </div>
               ))}
             </div>
-            <p className="mt-3 text-right font-mono text-[11px] uppercase tracking-[0.12em] text-[#7b8794]">
+            <p className="mt-3 text-right font-mono text-[11px] uppercase tracking-normal text-[#7b8794]">
               4.0 release snapshot / bounded scope
             </p>
           </section>
@@ -280,10 +280,10 @@ export default function OmiProjectPage() {
                 <article key={view.number} className="grid items-start gap-7 xl:grid-cols-[minmax(260px,0.34fr)_minmax(0,1fr)] xl:gap-10">
                   <div className={index % 2 === 1 ? "xl:order-2" : ""}>
                     <div className="border-t-2 border-[#101828] pt-4">
-                      <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.17em] text-[#d94a48]">
+                      <p className="font-mono text-[11px] font-normal uppercase tracking-normal text-[#d94a48]">
                         View {view.number} / {view.eyebrow}
                       </p>
-                      <h3 className="mt-4 text-2xl font-semibold tracking-[-0.03em] text-[#101828]">{view.title}</h3>
+                      <h3 className="mt-4 text-2xl font-medium tracking-[.03em] text-[#101828]">{view.title}</h3>
                       <p className="mt-4 text-sm leading-7 text-[#5d6b7b]">{view.description}</p>
                       <p className="mt-6 border-l-2 border-[#168b67] pl-4 text-xs font-medium leading-5 text-[#344054]">
                         {view.note}
@@ -311,8 +311,8 @@ export default function OmiProjectPage() {
                   <li key={item.label} className="relative grid grid-cols-[28px_minmax(0,1fr)] gap-4 py-4">
                     <span className={`relative z-10 mt-1 h-2.5 w-2.5 border-2 border-[#f3f6f8] ${index === 4 ? "bg-[#d94a48]" : "bg-[#168b67]"}`} />
                     <div className="border-b border-[#d9e1e6] pb-5">
-                      <p className="font-mono text-[11px] font-semibold tracking-[0.16em] text-[#d94a48]">{item.label}</p>
-                      <h3 className="mt-2 text-base font-semibold text-[#101828]">{item.title}</h3>
+                      <p className="font-mono text-[11px] font-normal tracking-normal text-[#d94a48]">{item.label}</p>
+                      <h3 className="mt-2 text-base font-medium text-[#101828]">{item.title}</h3>
                       <p className="mt-2 text-sm leading-6 text-[#5d6b7b]">{item.description}</p>
                     </div>
                   </li>
@@ -329,7 +329,7 @@ export default function OmiProjectPage() {
                     className="h-auto w-full"
                   />
                 </div>
-                <figcaption className="mt-3 flex flex-col justify-between gap-2 font-mono text-[11px] uppercase tracking-[0.12em] text-[#687788] sm:flex-row">
+                <figcaption className="mt-3 flex flex-col justify-between gap-2 font-mono text-[11px] uppercase tracking-normal text-[#687788] sm:flex-row">
                   <span>Fig. 06 — Source registry + responsibility disclosure</span>
                   <span>Trust is a visible feature</span>
                 </figcaption>
@@ -347,9 +347,9 @@ export default function OmiProjectPage() {
             <ol className="mt-12 border-x border-t border-[#cbd5dc] bg-white">
               {workflowSteps.map((step, index) => (
                 <li key={step.number} className="grid gap-3 border-b border-[#cbd5dc] px-5 py-5 sm:grid-cols-[52px_minmax(0,1fr)_220px] sm:items-center sm:px-7">
-                  <span className="font-mono text-[10px] font-semibold text-[#d94a48]">{step.number}</span>
-                  <span className="text-sm font-semibold text-[#101828]">{step.title}</span>
-                  <span className="flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.1em] text-[#687788] sm:justify-end">
+                  <span className="font-mono text-[10px] font-normal text-[#d94a48]">{step.number}</span>
+                  <span className="text-sm font-medium text-[#101828]">{step.title}</span>
+                  <span className="flex items-center gap-3 font-mono text-[11px] uppercase tracking-normal text-[#687788] sm:justify-end">
                     <span className={`h-1.5 w-1.5 ${index === workflowSteps.length - 1 ? "bg-[#d94a48]" : "bg-[#168b67]"}`} />
                     {step.detail}
                   </span>
@@ -368,15 +368,15 @@ export default function OmiProjectPage() {
             <div className="mt-12 space-y-3">
               {architectureLayers.map((layer) => (
                 <article key={layer.index} className="grid gap-5 border border-[#cbd5dc] bg-white p-6 md:grid-cols-[70px_minmax(0,0.85fr)_minmax(0,1.15fr)] md:items-center md:p-7">
-                  <div className="font-mono text-3xl font-medium tracking-[-0.08em] text-[#c3ccd3]">{layer.index}</div>
+                  <div className="font-mono text-3xl font-normal tracking-normal text-[#c3ccd3]">{layer.index}</div>
                   <div>
-                    <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-[#d94a48]">{layer.label}</p>
-                    <h3 className="mt-2 text-lg font-semibold tracking-[-0.02em] text-[#101828]">{layer.title}</h3>
+                    <p className="font-mono text-[11px] font-normal uppercase tracking-normal text-[#d94a48]">{layer.label}</p>
+                    <h3 className="mt-2 text-lg font-medium tracking-[.03em] text-[#101828]">{layer.title}</h3>
                     <p className="mt-2 text-xs leading-5 text-[#687788]">{layer.description}</p>
                   </div>
                   <ul className="flex flex-wrap gap-2 md:justify-end">
                     {layer.items.map((item) => (
-                      <li key={item} className="border border-[#cbd5dc] bg-[#f7f9fa] px-3 py-2 font-mono text-[11px] font-semibold uppercase tracking-[0.09em] text-[#344054]">
+                      <li key={item} className="border border-[#cbd5dc] bg-[#f7f9fa] px-3 py-2 font-mono text-[11px] font-normal uppercase tracking-normal text-[#344054]">
                         {item}
                       </li>
                     ))}
@@ -385,7 +385,7 @@ export default function OmiProjectPage() {
               ))}
             </div>
             <div className={`${styles.fineGrain} mt-5 border border-[#101828] bg-[#101828] p-6 text-white sm:p-8`}>
-              <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-[#8cd9bd]">Trust boundary</p>
+              <p className="font-mono text-[11px] font-normal uppercase tracking-normal text-[#8cd9bd]">Trust boundary</p>
               <p className="mt-4 max-w-4xl text-lg font-medium leading-8">
                 Backend owns market semantics, freshness, quality and the decision contract. Frontend and MCP remain thin, inspectable consumers.
               </p>
@@ -400,18 +400,18 @@ export default function OmiProjectPage() {
               description="成熟的市場系統不只展示成功狀態。OMI 把延遲、過期、部分完成、缺失與 provisional／finalized 的差異，視為研究結果的一部分。"
             />
             <div className="mt-12 overflow-hidden border border-[#cbd5dc] bg-white">
-              <div className="hidden grid-cols-[170px_180px_minmax(0,1fr)] border-b border-[#cbd5dc] bg-[#f5f3f9] px-6 py-3 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#687788] sm:grid">
+              <div className="hidden grid-cols-[170px_180px_minmax(0,1fr)] border-b border-[#cbd5dc] bg-[#f5f3f9] px-6 py-3 font-mono text-[11px] font-normal uppercase tracking-normal text-[#687788] sm:grid">
                 <span>State</span>
                 <span>Display</span>
                 <span>Research meaning</span>
               </div>
               {dataTruthStates.map((state, index) => (
                 <div key={state.label} className="grid gap-2 border-b border-[#d9e1e6] px-5 py-5 last:border-b-0 sm:grid-cols-[170px_180px_minmax(0,1fr)] sm:items-center sm:px-6">
-                  <span className="flex items-center gap-3 font-mono text-[10px] font-semibold tracking-[0.12em] text-[#344054]">
+                  <span className="flex items-center gap-3 font-mono text-[10px] font-normal tracking-normal text-[#344054]">
                     <span className={`h-2 w-2 ${index === 0 || index === 4 ? "bg-[#168b67]" : index === 5 ? "bg-[#101828]" : "bg-[#d94a48]"}`} />
                     {state.label}
                   </span>
-                  <span className="text-sm font-semibold text-[#101828]">{state.title}</span>
+                  <span className="text-sm font-medium text-[#101828]">{state.title}</span>
                   <span className="text-sm leading-6 text-[#5d6b7b]">{state.meaning}</span>
                 </div>
               ))}
@@ -421,7 +421,7 @@ export default function OmiProjectPage() {
           <section className="border-t border-[#cbd5dc] pt-8">
             <div className="grid gap-12 lg:grid-cols-2">
               <div>
-                <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-[#168b67]">What OMI includes</p>
+                <p className="font-mono text-[10px] font-normal uppercase tracking-normal text-[#168b67]">What OMI includes</p>
                 <ul className="mt-6 space-y-4">
                   {productScope.includes.map((item) => (
                     <li key={item} className="grid grid-cols-[16px_minmax(0,1fr)] gap-3 text-sm leading-6 text-[#344054]">
@@ -432,7 +432,7 @@ export default function OmiProjectPage() {
                 </ul>
               </div>
               <div>
-                <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-[#d94a48]">Explicit non-goals</p>
+                <p className="font-mono text-[10px] font-normal uppercase tracking-normal text-[#d94a48]">Explicit non-goals</p>
                 <ul className="mt-6 space-y-4">
                   {productScope.excludes.map((item) => (
                     <li key={item} className="grid grid-cols-[16px_minmax(0,1fr)] gap-3 text-sm leading-6 text-[#344054]">
@@ -450,15 +450,15 @@ export default function OmiProjectPage() {
       <footer className="border-t border-[#cbd5dc] bg-white">
         <div className="mx-auto grid max-w-[1440px] gap-10 px-5 py-14 sm:px-8 md:grid-cols-[minmax(0,1fr)_auto] md:items-end lg:px-12">
           <div>
-            <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-[#d94a48]">Open Market Intelligence</p>
-            <p className="mt-4 max-w-2xl text-2xl font-semibold tracking-[-0.035em] text-[#101828] sm:text-3xl">
+            <p className="font-mono text-[10px] font-normal uppercase tracking-normal text-[#d94a48]">Open Market Intelligence</p>
+            <p className="mt-4 max-w-2xl text-2xl font-medium tracking-[.03em] text-[#101828] sm:text-3xl">
               專業不是預測得像真的，而是每個判斷都能交代它從哪裡來、何時失效。
             </p>
           </div>
           <div className="flex flex-wrap gap-3">
             <Link
               href="/projects"
-              className="inline-flex items-center gap-2 border border-[#cbd5dc] bg-white px-4 py-3 text-sm font-semibold text-[#344054] transition-colors hover:border-[#101828] focus:outline-none focus:ring-2 focus:ring-[#d94a48] focus:ring-offset-4"
+              className="inline-flex items-center gap-2 border border-[#cbd5dc] bg-white px-4 py-3 text-sm font-medium text-[#344054] transition-colors hover:border-[#101828] focus:outline-none focus:ring-2 focus:ring-[#d94a48] focus:ring-offset-4"
             >
               <ArrowLeftIcon />
               返回 Projects
@@ -467,7 +467,7 @@ export default function OmiProjectPage() {
               href={repositoryUrl}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-2 bg-[#101828] px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#d94a48] focus:outline-none focus:ring-2 focus:ring-[#d94a48] focus:ring-offset-4"
+              className="inline-flex items-center gap-2 bg-[#101828] px-4 py-3 text-sm font-medium text-white transition-colors hover:bg-[#d94a48] focus:outline-none focus:ring-2 focus:ring-[#d94a48] focus:ring-offset-4"
             >
               查看原始碼
               <ArrowUpRightIcon />
