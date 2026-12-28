@@ -3,7 +3,7 @@ import { wineMapLegendItems } from "./wineMapStyle";
 export default function WineMapLegend() {
   return (
     <div className="rounded-2xl border border-white/10 bg-[#1b121a]/80 px-4 py-3 shadow-[0_18px_50px_rgba(0,0,0,0.28)] backdrop-blur-md">
-      <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.24em] text-white/35">
+      <p className="mb-2 text-[10px] font-medium uppercase tracking-[0.24em] text-white/35">
         Bottle Count
       </p>
 

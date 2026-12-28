@@ -19,7 +19,7 @@ export default function ExperienceNav() {
           className="group relative flex h-14 w-14 items-center justify-center rounded-2xl border border-[var(--line)] bg-white/70 shadow-sm backdrop-blur-md transition-all hover:bg-[var(--jade)] hover:border-[var(--jade)] hover:shadow-lg hover:-translate-x-2"
         >
           <span className="text-xl transition-transform group-hover:scale-110 group-hover:invert opacity-80 group-hover:opacity-100">{item.icon}</span>
-          <span className="absolute right-18 rounded-md bg-neutral-900 px-3 py-1.5 text-[9px] font-bold uppercase tracking-widest text-white opacity-0 transition-all group-hover:opacity-100 shadow-xl pointer-events-none">
+          <span className="absolute right-18 rounded-md bg-neutral-900 px-3 py-1.5 text-[9px] font-medium uppercase tracking-widest text-white opacity-0 transition-all group-hover:opacity-100 shadow-xl pointer-events-none">
             {item.label}
           </span>
         </a>

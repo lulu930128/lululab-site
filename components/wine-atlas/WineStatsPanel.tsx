@@ -35,10 +35,10 @@ export default function WineStatsPanel({ stats }: WineStatsPanelProps) {
           key={item.label}
           className="surface-porcelain p-4"
         >
-          <p className="text-xs font-semibold uppercase tracking-wide text-neutral-600">
+          <p className="text-xs font-medium uppercase tracking-wide text-neutral-600">
             {item.label}
           </p>
-          <p className="mt-3 text-3xl font-black text-neutral-950">
+          <p className="mt-3 text-3xl font-medium text-neutral-950">
             {item.value}
           </p>
           <p className="mt-1 text-sm text-neutral-500">{item.desc}</p>

@@ -33,11 +33,11 @@ export default function WineCountryPanel({
   if (!country) {
     return (
       <section className="mt-5 rounded-[28px] border border-dashed border-rose-100 bg-white/50 p-6 text-center shadow-[0_18px_50px_rgba(35,20,30,0.04)] backdrop-blur-md">
-        <p className="text-xs font-semibold uppercase tracking-[0.28em] text-rose-700">
+        <p className="text-xs font-medium uppercase tracking-[0.28em] text-rose-700">
           Current Country
         </p>
 
-        <h3 className="mt-3 text-lg font-black text-neutral-950">
+        <h3 className="mt-3 text-lg font-medium text-neutral-950">
           點擊地圖上的已探索國家
         </h3>
 
@@ -66,17 +66,17 @@ export default function WineCountryPanel({
             <div className="flex items-center gap-2">
               <span className="h-2.5 w-2.5 rounded-full bg-rose-400 shadow-[0_0_14px_rgba(244,63,94,0.28)]" />
 
-              <p className="text-xs font-semibold uppercase tracking-[0.28em] text-rose-700">
+              <p className="text-xs font-medium uppercase tracking-[0.28em] text-rose-700">
                 Current Country
               </p>
             </div>
 
             <div className="mt-4 flex flex-wrap items-center gap-3">
-              <h3 className="text-3xl font-black text-neutral-950">
+              <h3 className="text-3xl font-medium text-neutral-950">
                 {country.displayName}
               </h3>
 
-              <span className="rounded-full bg-rose-50 px-3 py-1 text-xs font-bold uppercase tracking-[0.18em] text-rose-700">
+              <span className="rounded-full bg-rose-50 px-3 py-1 text-xs font-medium uppercase tracking-[0.18em] text-rose-700">
                 {country.code}
               </span>
             </div>
@@ -84,11 +84,11 @@ export default function WineCountryPanel({
             <p className="mt-1 text-sm text-neutral-600">{country.name}</p>
 
             <div className="mt-5 flex flex-wrap gap-2">
-              <span className="rounded-full border border-rose-100 bg-rose-50 px-3 py-1.5 text-xs font-bold text-rose-500">
+              <span className="rounded-full border border-rose-100 bg-rose-50 px-3 py-1.5 text-xs font-medium text-rose-500">
                 {formatBottleCount(country.wineCount)}
               </span>
 
-              <span className="rounded-full border border-neutral-100 bg-neutral-100 px-3 py-1.5 text-xs font-bold text-neutral-600">
+              <span className="rounded-full border border-neutral-100 bg-neutral-100 px-3 py-1.5 text-xs font-medium text-neutral-600">
                 Avg {country.averageRating.toFixed(1)}
               </span>
 
@@ -113,11 +113,11 @@ export default function WineCountryPanel({
         <div className="p-5">
           <div className="flex flex-col gap-2 md:flex-row md:items-end md:justify-between">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.28em] text-rose-700">
+              <p className="text-xs font-medium uppercase tracking-[0.28em] text-rose-700">
                 Featured Bottle
               </p>
 
-              <h4 className="mt-2 text-lg font-black text-neutral-950">
+              <h4 className="mt-2 text-lg font-medium text-neutral-950">
                 精選酒款
               </h4>
             </div>
@@ -133,7 +133,7 @@ export default function WineCountryPanel({
             <article className="mt-4 rounded-lg border border-[#ead6dc]/80 bg-white/78 p-4 shadow-sm transition hover:-translate-y-0.5 hover:border-rose-200 hover:shadow-md">
               <div className="flex items-start justify-between gap-4">
                 <div>
-                  <h5 className="font-black text-neutral-950">
+                  <h5 className="font-medium text-neutral-950">
                     {featuredWine.name}
                   </h5>
 
@@ -144,7 +144,7 @@ export default function WineCountryPanel({
                 </div>
 
                 {typeof featuredWine.rating === "number" && (
-                  <span className="rounded-2xl bg-neutral-950 px-3 py-2 text-sm font-bold text-white shadow-[0_10px_24px_rgba(0,0,0,0.12)]">
+                  <span className="rounded-2xl bg-neutral-950 px-3 py-2 text-sm font-medium text-white shadow-[0_10px_24px_rgba(0,0,0,0.12)]">
                     {featuredWine.rating.toFixed(1)}
                   </span>
                 )}
@@ -158,13 +158,13 @@ export default function WineCountryPanel({
 
               <div className="mt-3 flex flex-wrap gap-2">
                 {featuredWine.recommend && (
-                  <span className="rounded-full bg-rose-50 px-3 py-1 text-xs font-semibold text-rose-500">
+                  <span className="rounded-full bg-rose-50 px-3 py-1 text-xs font-medium text-rose-500">
                     推薦
                   </span>
                 )}
 
                 {featuredWine.repurchase && (
-                  <span className="rounded-full bg-rose-50 px-3 py-1 text-xs font-semibold text-rose-500">
+                  <span className="rounded-full bg-rose-50 px-3 py-1 text-xs font-medium text-rose-500">
                     可回購
                   </span>
                 )}

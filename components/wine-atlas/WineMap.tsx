@@ -48,10 +48,10 @@ export default function WineMap({ countries, wines }: WineMapProps) {
     <section className="surface-porcelain p-3 md:p-6">
       <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.3em] text-rose-700">
+          <p className="text-xs font-medium uppercase tracking-[0.3em] text-rose-700">
             Wine Fog Map
           </p>
-          <h2 className="mt-3 text-2xl font-black">
+          <h2 className="mt-3 text-2xl font-medium">
             紅酒迷霧地圖・探索進度
           </h2>
           <p className="mt-2 max-w-2xl text-sm leading-6 text-neutral-600">
@@ -79,11 +79,11 @@ export default function WineMap({ countries, wines }: WineMapProps) {
 
       {!hasCountries ? (
         <div className="mt-6 rounded-[28px] border border-dashed border-rose-100 bg-white/55 p-10 text-center">
-          <p className="text-xs font-semibold uppercase tracking-[0.28em] text-rose-700">
+          <p className="text-xs font-medium uppercase tracking-[0.28em] text-rose-700">
             No Country Unlocked
           </p>
 
-          <h3 className="mt-3 text-xl font-black text-neutral-950">
+          <h3 className="mt-3 text-xl font-medium text-neutral-950">
             酒窖地圖尚未被點亮
           </h3>
 
@@ -96,10 +96,10 @@ export default function WineMap({ countries, wines }: WineMapProps) {
         <div className="mt-8 surface-porcelain p-3 md:p-5">
           <div className="mb-2 flex flex-col gap-2 md:flex-row md:items-end md:justify-between">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.28em] text-rose-700">
+              <p className="text-xs font-medium uppercase tracking-[0.28em] text-rose-700">
                 Explored Countries
               </p>
-              <h3 className="mt-2 text-lg font-black text-neutral-950">
+              <h3 className="mt-2 text-lg font-medium text-neutral-950">
                 已探索國家
               </h3>
             </div>
@@ -164,13 +164,13 @@ export default function WineMap({ countries, wines }: WineMapProps) {
                     <div>
                       <div className="flex items-center gap-2">
                         <span
-                          className={`text-xs font-bold uppercase tracking-[0.22em] transition ${
+                          className={`text-xs font-medium uppercase tracking-[0.22em] transition ${
                             isSelected ? "text-rose-500" : "text-rose-700"
                           }`}
                         >
                           {country.code}
                         </span>
-                        <h4 className="text-base font-black text-neutral-950">
+                        <h4 className="text-base font-medium text-neutral-950">
                           {country.displayName}
                         </h4>
                       </div>
@@ -182,12 +182,12 @@ export default function WineMap({ countries, wines }: WineMapProps) {
                   </div>
 
                   <div className="flex flex-wrap gap-2 text-xs">
-                    <span className="rounded-full bg-rose-50 px-3 py-1 font-semibold text-rose-500">
+                    <span className="rounded-full bg-rose-50 px-3 py-1 font-medium text-rose-500">
                       {country.wineCount}{" "}
                       {country.wineCount === 1 ? "bottle" : "bottles"}
                     </span>
 
-                    <span className="rounded-full bg-neutral-100 px-3 py-1 font-semibold text-neutral-500">
+                    <span className="rounded-full bg-neutral-100 px-3 py-1 font-medium text-neutral-500">
                       Avg {country.averageRating.toFixed(1)}
                     </span>
                   </div>

@@ -244,10 +244,10 @@ export default function WineWorldMap({
   if (error) {
     return (
       <div className="rounded-[28px] border border-dashed border-rose-100 bg-white/55 p-10 text-center">
-        <p className="text-xs font-semibold uppercase tracking-[0.28em] text-rose-300">
+        <p className="text-xs font-medium uppercase tracking-[0.28em] text-rose-300">
           Map Load Failed
         </p>
-        <h3 className="mt-3 text-xl font-black text-neutral-950">
+        <h3 className="mt-3 text-xl font-medium text-neutral-950">
           世界地圖資料讀取失敗
         </h3>
         <p className="mx-auto mt-3 max-w-xl text-sm leading-7 text-neutral-500">
@@ -294,7 +294,7 @@ export default function WineWorldMap({
             <div className="flex items-start justify-between gap-3">
               <div>
                 <p
-                  className={`text-xs font-semibold uppercase tracking-[0.22em] ${
+                  className={`text-xs font-medium uppercase tracking-[0.22em] ${
                     hoveredCountry.explored
                       ? "text-rose-300"
                       : "text-white/35"
@@ -303,13 +303,13 @@ export default function WineWorldMap({
                   {hoveredCountry.code || "---"}
                 </p>
 
-                <h3 className="mt-2 text-lg font-black text-white">
+                <h3 className="mt-2 text-lg font-medium text-white">
                   {hoveredCountry.name}
                 </h3>
               </div>
 
               <span
-                className={`rounded-full px-3 py-1 text-[11px] font-bold ${
+                className={`rounded-full px-3 py-1 text-[11px] font-medium ${
                   hoveredCountry.explored
                     ? "bg-rose-400/18 text-rose-200"
                     : "bg-white/7 text-white/45"
@@ -322,25 +322,25 @@ export default function WineWorldMap({
             {hoveredCountry.explored ? (
               <div className="mt-4 grid grid-cols-2 gap-2 text-sm">
                 <div className="rounded-2xl border border-white/8 bg-white/[0.055] p-3">
-                  <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-white/35">
+                  <p className="text-[10px] font-medium uppercase tracking-[0.18em] text-white/35">
                     Bottles
                   </p>
-                  <p className="mt-1 font-bold text-white">
+                  <p className="mt-1 font-medium text-white">
                     {formatBottleCount(hoveredCountry.wineCount)}
                   </p>
                 </div>
 
                 <div className="rounded-2xl border border-white/8 bg-white/[0.055] p-3">
-                  <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-white/35">
+                  <p className="text-[10px] font-medium uppercase tracking-[0.18em] text-white/35">
                     Avg.
                   </p>
-                  <p className="mt-1 font-bold text-white">
+                  <p className="mt-1 font-medium text-white">
                     {hoveredCountry.averageRating.toFixed(1)}
                   </p>
                 </div>
 
                 <div className="col-span-2 rounded-2xl border border-white/8 bg-white/[0.055] p-3">
-                  <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-white/35">
+                  <p className="text-[10px] font-medium uppercase tracking-[0.18em] text-white/35">
                     Regions
                   </p>
                   <p className="mt-1 leading-6 text-white/70">

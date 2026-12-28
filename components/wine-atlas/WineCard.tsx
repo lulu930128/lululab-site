@@ -57,11 +57,11 @@ export default function WineCard({ wine }: WineCardProps) {
       <div className="relative z-[1]">
         <div className="mb-4 flex items-start justify-between gap-4">
           <div className="min-w-0">
-            <p className="text-xs font-semibold uppercase tracking-[0.26em] text-rose-700">
+            <p className="text-xs font-medium uppercase tracking-[0.26em] text-rose-700">
               {typeLabel}
             </p>
 
-            <h3 className="mt-3 line-clamp-2 text-lg font-black leading-7 text-neutral-950">
+            <h3 className="mt-3 line-clamp-2 text-lg font-medium leading-7 text-neutral-950">
               {wine.name}
             </h3>
 
@@ -75,7 +75,7 @@ export default function WineCard({ wine }: WineCardProps) {
               <p className="text-[10px] uppercase tracking-[0.18em] text-white/60">
                 Rating
               </p>
-              <p className="text-lg font-bold">{wine.rating.toFixed(1)}</p>
+              <p className="text-lg font-medium">{wine.rating.toFixed(1)}</p>
             </div>
           )}
         </div>

@@ -11,7 +11,7 @@ interface CardProps {
 
 export default function ExperienceCard({ item, type, onClick }: CardProps) {
   // 統一膠囊樣式：對應 Projects 的技術膠囊
-  const capsuleStyle = "px-3 py-1 rounded-full bg-[var(--wash)] border border-[var(--jade)]/10 text-[12px] font-bold text-[var(--jade)] uppercase tracking-tighter";
+  const capsuleStyle = "px-3 py-1 rounded-full bg-[var(--wash)] border border-[var(--jade)]/10 text-[12px] font-medium text-[var(--jade)] uppercase tracking-tighter";
 
   if (type === "horizontal") {
     return (
@@ -34,7 +34,7 @@ export default function ExperienceCard({ item, type, onClick }: CardProps) {
             </div>
           </div>
           {item.link && (
-            <Link href={item.link} className="mt-8 inline-flex items-center gap-2 self-start rounded-full bg-neutral-900 px-7 py-3 text-xs font-bold text-white transition hover:bg-neutral-800">
+            <Link href={item.link} className="mt-8 inline-flex items-center gap-2 self-start rounded-full bg-neutral-900 px-7 py-3 text-xs font-medium text-white transition hover:bg-neutral-800">
               閱讀遊記 <span className="transition-transform group-hover:translate-x-1">→</span>
             </Link>
           )}
@@ -52,12 +52,12 @@ export default function ExperienceCard({ item, type, onClick }: CardProps) {
       <div className="flex flex-1 flex-col px-1">
         {/* 🚀 最佳化空間分配：把開發商與評分/時數放在同一行！ */}
         <div className="flex items-center justify-between">
-          <p className="text-[12px] font-bold uppercase tracking-[0.2em] text-[var(--jade)] truncate pr-2">
+          <p className="text-[12px] font-medium uppercase tracking-[0.2em] text-[var(--jade)] truncate pr-2">
             {item.developer}
           </p>
           <div className="flex shrink-0 gap-1.5">
-            <span className="rounded-md bg-neutral-50 px-2 py-0.5 text-[11px] font-bold text-neutral-500 border border-neutral-100 uppercase">⭐ {item.score}</span>
-            <span className="rounded-md bg-neutral-50 px-2 py-0.5 text-[11px] font-bold text-neutral-500 border border-neutral-100 uppercase">⏱️ {item.playtime}</span>
+            <span className="rounded-md bg-neutral-50 px-2 py-0.5 text-[11px] font-medium text-neutral-500 border border-neutral-100 uppercase">⭐ {item.score}</span>
+            <span className="rounded-md bg-neutral-50 px-2 py-0.5 text-[11px] font-medium text-neutral-500 border border-neutral-100 uppercase">⏱️ {item.playtime}</span>
           </div>
         </div>
 
@@ -70,7 +70,7 @@ export default function ExperienceCard({ item, type, onClick }: CardProps) {
       {/* 按鈕間距縮小，讓整體更緊湊 */}
       <button
         onClick={() => onClick?.(item)}
-        className="mt-5 w-full rounded-lg border border-neutral-100 bg-white py-3 text-sm font-bold text-neutral-700 transition hover:bg-[var(--wash)] hover:text-[var(--jade)] hover:border-[var(--jade)]/20 uppercase tracking-widest shadow-sm"
+        className="mt-5 w-full rounded-lg border border-neutral-100 bg-white py-3 text-sm font-medium text-neutral-700 transition hover:bg-[var(--wash)] hover:text-[var(--jade)] hover:border-[var(--jade)]/20 uppercase tracking-widest shadow-sm"
       >
         閱讀短評
       </button>
