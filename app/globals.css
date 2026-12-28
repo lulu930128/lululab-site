@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "./fonts/faces.css";
 
 :root {
   --canvas: #f5f7f5;
@@ -10,9 +11,12 @@
   --edge: inset 0 1px 0 #fff, inset 0 0 0 3px #ffffff40, 0 6px 20px #254d4006;
   --corner: 14px;
   --soft: cubic-bezier(.22, 1, .36, 1);
-  --display: "Noto Serif TC", "Songti TC", "Yu Mincho", "PMingLiU", Georgia, serif;
-  --font-geist-sans: "Segoe UI", "PingFang TC", "Microsoft JhengHei", sans-serif;
-  --font-geist-mono: Consolas, monospace;
+  --display: "Lulu Display", "Noto Serif TC", "Songti TC", "PMingLiU", Georgia, serif;
+  --font-geist-sans: "Lulu Latin", "Lulu Text", "Segoe UI", "PingFang TC", "Microsoft JhengHei", sans-serif;
+  --font-geist-mono: "Lulu Mono", Consolas, ui-monospace, monospace;
+  --font-rounded: "Lulu Rounded", var(--font-geist-sans);
+  --font-ja-sans: "Lulu JP UI", "Yu Gothic", "Hiragino Kaku Gothic ProN", var(--font-geist-sans);
+  --font-ja-serif: "Lulu JP Reading", "Yu Mincho", "Hiragino Mincho ProN", var(--display);
 }
 @theme inline {
   --font-sans: var(--font-geist-sans);

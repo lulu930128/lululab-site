@@ -43,6 +43,7 @@
 .hero-index a + a { border-left: 1px solid #cad6d1; padding-left: 12px; }
 .hero-index a:hover, .editorial-list a:hover, .editorial-entry h3 a:hover, .video-link:hover { text-decoration: underline; text-underline-offset: 4px; }
 .editorial h2, .section-title { font-size: clamp(24px, 2.2vw, 31px); margin-bottom: 22px; }
+.editorial #lifestyle > h2 { font-family: var(--font-rounded); font-weight: 400; }
 .editorial-grid, .editorial-notes, .language-notes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
 .editorial-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
 .editorial-entry { overflow: hidden; padding-bottom: 23px; }
